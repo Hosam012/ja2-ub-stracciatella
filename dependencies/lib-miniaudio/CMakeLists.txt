@@ -52,9 +52,30 @@ configure_file(
     @ONLY
 )
 
-# execute getter
-execute_process(COMMAND ${CMAKE_COMMAND} . "-G${CMAKE_GENERATOR}" "-DCMAKE_SYSTEM_VERSION=${CMAKE_SYSTEM_VERSION}" WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/getter")
-execute_process(COMMAND ${CMAKE_COMMAND} --build "${CMAKE_CURRENT_BINARY_DIR}/getter")
+# execute getter with retry in case of transient network errors
+execute_process(
+    COMMAND ${CMAKE_COMMAND} . "-G${CMAKE_GENERATOR}" "-DCMAKE_SYSTEM_VERSION=${CMAKE_SYSTEM_VERSION}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/getter"
+    RESULT_VARIABLE MINIAUDIO_CFG_RES
+)
+if (NOT MINIAUDIO_CFG_RES EQUAL 0)
+    message(FATAL_ERROR "Failed to configure miniaudio getter (exit ${MINIAUDIO_CFG_RES})")
+endif()
+
+foreach(_attempt RANGE 1 3)
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} --build "${CMAKE_CURRENT_BINARY_DIR}/getter"
+        RESULT_VARIABLE MINIAUDIO_GET_RES
+    )
+    if (MINIAUDIO_GET_RES EQUAL 0 AND EXISTS "${SRC_DIR}/extras/stb_vorbis.c")
+        break()
+    endif()
+    message(WARNING "miniaudio download/extract attempt ${_attempt} failed (exit ${MINIAUDIO_GET_RES}), retrying...")
+endforeach()
+
+if (NOT EXISTS "${SRC_DIR}/extras/stb_vorbis.c")
+    message(FATAL_ERROR "miniaudio sources missing (${SRC_DIR}/extras/stb_vorbis.c not found after retries)")
+endif()
 
 set(MINIAUDIO_INCLUDE_DIRS ${SRC_DIR} PARENT_SCOPE)
 
