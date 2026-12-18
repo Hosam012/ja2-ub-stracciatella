@@ -159,5 +159,17 @@
             3,
             4
         ]
+    },
+    {
+        "sector": "E13",
+        "sectorLevel": 1
+    },
+    {
+        "sector": "H9",
+        "sectorLevel": 1
+    },
+    {
+        "sector": "H4",
+        "sectorLevel": 2
     }
 ]

@@ -3,37 +3,6 @@
         "op": "add",
         "path": "/-",
         "value": {
-            "itemIndex": 70,
-            "internalName": "UB_MERC_PARACHUTE_70",
-            "usItemClass": 268435456,
-            "ubClassIndex": 0,
-            "ubCursor": 1,
-            "inventoryGraphics": {
-                "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
-                },
-                "big": {
-                    "path": "bigitems/p1item73.sti"
-                }
-            },
-            "ubWeight": 10,
-            "ubPerPocket": 4,
-            "usPrice": 100,
-            "ubCoolness": 1,
-            "bReliability": 0,
-            "bRepairEase": 0,
-            "bSinks": true,
-            "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
-            }
-        }
-    },
-    {
-        "op": "add",
-        "path": "/-",
-        "value": {
             "itemIndex": 328,
             "internalName": "UB_VIDEOTAPE_1",
             "usItemClass": 268435456,
