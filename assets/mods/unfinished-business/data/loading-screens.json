@@ -1,0 +1,54 @@
+[
+    {
+        "internalName": "UB_HELICRASH",
+        "filename": "/ls_helicrash.sti"
+    },
+    {
+        "internalName": "UB_GUARDPOSTDAY",
+        "filename": "/ls_guardpostday.sti"
+    },
+    {
+        "internalName": "UB_GUARDPOSTNIGHT",
+        "filename": "/ls_guardpostnight.sti"
+    },
+    {
+        "internalName": "UB_POWERPLANTDAY",
+        "filename": "/ls_powerplantday.sti"
+    },
+    {
+        "internalName": "UB_POWERPLANTNIGHT",
+        "filename": "/ls_powerplantnight.sti"
+    },
+    {
+        "internalName": "UB_MISSILEDAY",
+        "filename": "/ls_missleday.sti"
+    },
+    {
+        "internalName": "UB_MISSILENIGHT",
+        "filename": "/ls_misslenight.sti"
+    },
+    {
+        "internalName": "UB_COMPLEXBSMNT",
+        "filename": "/ls_complexbsmnt.sti"
+    },
+    {
+        "internalName": "UB_SNOWDAY",
+        "filename": "/ls_snow_day1.sti"
+    },
+    {
+        "internalName": "UB_SNOWNIGHT",
+        "filename": "/ls_snow_night1.sti"
+    },
+    {
+        "internalName": "UB_TUNNELS",
+        "filename": "/ls_tunnels.sti"
+    },
+    {
+        "internalName": "UB_MINEDAY",
+        "filename": "/ls_mineday.sti"
+    },
+    {
+        "internalName": "UB_MINENIGHT",
+        "filename": "/ls_minenight.sti"
+    }
+]

@@ -1,0 +1,125 @@
+[
+    {
+        "sector": "H7",
+        "night": "UB_HELICRASH",
+        "day": "UB_HELICRASH"
+    },
+    {
+        "sector": "H8",
+        "night": "UB_SNOWNIGHT",
+        "day": "UB_SNOWDAY"
+    },
+    {
+        "sector": "H9",
+        "night": "UB_SNOWNIGHT",
+        "day": "UB_SNOWDAY"
+    },
+    {
+        "sector": "H10",
+        "night": "NIGHTTOWN1",
+        "day": "DAYTOWN1"
+    },
+    {
+        "sector": "H11",
+        "night": "NIGHTTOWN2",
+        "day": "DAYTOWN2"
+    },
+    {
+        "sector": "I9",
+        "night": "NIGHTPINE",
+        "day": "DAYPINE"
+    },
+    {
+        "sector": "I10",
+        "night": "NIGHTTOWN1",
+        "day": "DAYTOWN1"
+    },
+    {
+        "sector": "I11",
+        "night": "NIGHTTOWN2",
+        "day": "DAYTOWN2"
+    },
+    {
+        "sector": "I12",
+        "night": "UB_GUARDPOSTNIGHT",
+        "day": "UB_GUARDPOSTDAY"
+    },
+    {
+        "sector": "I13",
+        "night": "UB_MINENIGHT",
+        "day": "UB_MINEDAY"
+    },
+    {
+        "sector": "J11",
+        "night": "NIGHTTOWN1",
+        "day": "DAYTOWN1"
+    },
+    {
+        "sector": "J12",
+        "night": "NIGHTFOREST",
+        "day": "DAYFOREST"
+    },
+    {
+        "sector": "J13",
+        "night": "UB_POWERPLANTNIGHT",
+        "day": "UB_POWERPLANTDAY"
+    },
+    {
+        "sector": "K15",
+        "night": "UB_MISSILENIGHT",
+        "day": "UB_MISSILEDAY"
+    },
+    {
+        "sector": "K16",
+        "night": "NIGHTPINE",
+        "day": "DAYPINE"
+    },
+    {
+        "sector": "I13",
+        "sectorLevel": 1,
+        "night": "MINE",
+        "day": "MINE"
+    },
+    {
+        "sector": "J13",
+        "sectorLevel": 1,
+        "night": "UB_TUNNELS",
+        "day": "UB_TUNNELS"
+    },
+    {
+        "sector": "J14",
+        "sectorLevel": 1,
+        "night": "UB_TUNNELS",
+        "day": "UB_TUNNELS"
+    },
+    {
+        "sector": "K14",
+        "sectorLevel": 1,
+        "night": "UB_TUNNELS",
+        "day": "UB_TUNNELS"
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 1,
+        "night": "UB_COMPLEXBSMNT",
+        "day": "UB_COMPLEXBSMNT"
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 2,
+        "night": "UB_COMPLEXBSMNT",
+        "day": "UB_COMPLEXBSMNT"
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 2,
+        "night": "UB_COMPLEXBSMNT",
+        "day": "UB_COMPLEXBSMNT"
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 3,
+        "night": "UB_COMPLEXBSMNT",
+        "day": "UB_COMPLEXBSMNT"
+    }
+]

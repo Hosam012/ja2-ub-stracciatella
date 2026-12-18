@@ -1,0 +1,281 @@
+[
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 70,
+            "internalName": "UB_MERC_PARACHUTE_70",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 10,
+            "ubPerPocket": 4,
+            "usPrice": 100,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 328,
+            "internalName": "UB_VIDEOTAPE_1",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 2,
+            "ubPerPocket": 4,
+            "usPrice": 50,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 329,
+            "internalName": "UB_VIDEOTAPE_2",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 2,
+            "ubPerPocket": 4,
+            "usPrice": 50,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 330,
+            "internalName": "UB_VIDEOTAPE_3",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 2,
+            "ubPerPocket": 4,
+            "usPrice": 50,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 332,
+            "internalName": "UB_CHE_CANTEEN",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 4,
+            "ubPerPocket": 4,
+            "usPrice": 80,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 333,
+            "internalName": "UB_MERC_WATCH",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 1,
+            "ubPerPocket": 4,
+            "usPrice": 60,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 334,
+            "internalName": "UB_SAM_KNIFE_MISC",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 3,
+            "ubPerPocket": 4,
+            "usPrice": 100,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 335,
+            "internalName": "UB_MERC_PARACHUTE",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 10,
+            "ubPerPocket": 4,
+            "usPrice": 100,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 336,
+            "internalName": "UB_MORRIS_INSTRUCTIONS",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 73
+                },
+                "big": {
+                    "path": "bigitems/p1item73.sti"
+                }
+            },
+            "ubWeight": 1,
+            "ubPerPocket": 4,
+            "usPrice": 10,
+            "ubCoolness": 1,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 74
+            }
+        }
+    }
+]

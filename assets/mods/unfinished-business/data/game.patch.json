@@ -1,0 +1,37 @@
+[
+    {
+        "op": "replace",
+        "path": "/campaign/start_sector",
+        "value": "H7"
+    },
+    {
+        "op": "replace",
+        "path": "/campaign/start_sector_revealed",
+        "value": true
+    },
+    {
+        "op": "replace",
+        "path": "/merc_online_min_days",
+        "value": 0
+    },
+    {
+        "op": "replace",
+        "path": "/merc_online_max_days",
+        "value": 0
+    },
+    {
+        "op": "replace",
+        "path": "/starting_cash_easy",
+        "value": 25000
+    },
+    {
+        "op": "replace",
+        "path": "/starting_cash_medium",
+        "value": 20000
+    },
+    {
+        "op": "replace",
+        "path": "/starting_cash_hard",
+        "value": 15000
+    }
+]

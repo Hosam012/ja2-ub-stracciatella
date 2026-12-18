@@ -1,0 +1,161 @@
+[
+    {
+        "townId": 1,
+        "internalName": "OMERTA",
+        "sectors": [
+            "H7"
+        ],
+        "militiaMapBaseSector": "H7",
+        "townPoint": {
+            "x": 65,
+            "y": 80
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 2,
+        "internalName": "DRASSEN",
+        "sectors": [
+            "I10",
+            "I11",
+            "J11"
+        ],
+        "militiaMapBaseSector": "I10",
+        "townPoint": {
+            "x": 100,
+            "y": 90
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 3,
+        "internalName": "ALMA",
+        "sectors": [
+            "I12"
+        ],
+        "militiaMapBaseSector": "I12",
+        "townPoint": {
+            "x": 115,
+            "y": 90
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 4,
+        "internalName": "GRUMM",
+        "sectors": [
+            "I13"
+        ],
+        "militiaMapBaseSector": "I13",
+        "townPoint": {
+            "x": 125,
+            "y": 90
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 5,
+        "internalName": "TIXA",
+        "sectors": [
+            "J13"
+        ],
+        "militiaMapBaseSector": "J13",
+        "townPoint": {
+            "x": 125,
+            "y": 100
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 6,
+        "internalName": "CAMBRIA",
+        "sectors": [
+            "K15"
+        ],
+        "militiaMapBaseSector": "K15",
+        "townPoint": {
+            "x": 145,
+            "y": 110
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 7,
+        "internalName": "SAN_MONA",
+        "sectors": [
+            "H10",
+            "H11"
+        ],
+        "militiaMapBaseSector": "H10",
+        "townPoint": {
+            "x": 100,
+            "y": 80
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 8,
+        "internalName": "ESTONI",
+        "sectors": [
+            "K16"
+        ],
+        "militiaMapBaseSector": "K16",
+        "townPoint": {
+            "x": 155,
+            "y": 110
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 9,
+        "internalName": "ORTA",
+        "sectors": [
+            "A1"
+        ],
+        "militiaMapBaseSector": "A1",
+        "townPoint": {
+            "x": 5,
+            "y": 10
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 10,
+        "internalName": "BALIME",
+        "sectors": [
+            "A2"
+        ],
+        "militiaMapBaseSector": "A2",
+        "townPoint": {
+            "x": 15,
+            "y": 10
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 11,
+        "internalName": "MEDUNA",
+        "sectors": [
+            "A3"
+        ],
+        "militiaMapBaseSector": "A3",
+        "townPoint": {
+            "x": 25,
+            "y": 10
+        },
+        "isMilitiaTrainingAllowed": false
+    },
+    {
+        "townId": 12,
+        "internalName": "CHITZENA",
+        "sectors": [
+            "A4"
+        ],
+        "militiaMapBaseSector": "A4",
+        "townPoint": {
+            "x": 35,
+            "y": 10
+        },
+        "isMilitiaTrainingAllowed": false
+    }
+]

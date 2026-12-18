@@ -1,0 +1,12 @@
+[
+    {
+        "op": "replace",
+        "path": "/52/type",
+        "value": "MERC"
+    },
+    {
+        "op": "replace",
+        "path": "/53/type",
+        "value": "MERC"
+    }
+]

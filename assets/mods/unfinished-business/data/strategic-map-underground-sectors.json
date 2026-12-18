@@ -1,0 +1,163 @@
+[
+    {
+        "sector": "I13",
+        "sectorLevel": 1,
+        "adjacentSectors": [
+            "S"
+        ],
+        "numTroops": [
+            4,
+            6,
+            8
+        ],
+        "numTroopsVariance": [
+            1,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "J13",
+        "sectorLevel": 1,
+        "adjacentSectors": [
+            "N",
+            "E"
+        ],
+        "numTroops": [
+            6,
+            8,
+            10
+        ],
+        "numTroopsVariance": [
+            2,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "J14",
+        "sectorLevel": 1,
+        "adjacentSectors": [
+            "W",
+            "S"
+        ],
+        "numTroops": [
+            6,
+            8,
+            10
+        ],
+        "numElites": [
+            2,
+            3,
+            4
+        ],
+        "numTroopsVariance": [
+            1,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "K14",
+        "sectorLevel": 1,
+        "adjacentSectors": [
+            "N",
+            "E"
+        ],
+        "numTroops": [
+            6,
+            8,
+            10
+        ],
+        "numElites": [
+            3,
+            4,
+            6
+        ],
+        "numTroopsVariance": [
+            2,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 1,
+        "adjacentSectors": [
+            "W"
+        ],
+        "numTroops": [
+            8,
+            10,
+            12
+        ],
+        "numElites": [
+            4,
+            6,
+            8
+        ],
+        "numTroopsVariance": [
+            2,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 2,
+        "adjacentSectors": [
+            "S"
+        ],
+        "numTroops": [
+            6,
+            8,
+            10
+        ],
+        "numElites": [
+            6,
+            8,
+            10
+        ],
+        "numTroopsVariance": [
+            2,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 2,
+        "adjacentSectors": [
+            "N"
+        ],
+        "numTroops": [
+            4,
+            6,
+            8
+        ],
+        "numElites": [
+            8,
+            10,
+            12
+        ],
+        "numTroopsVariance": [
+            2,
+            2,
+            2
+        ]
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 3,
+        "numElites": [
+            10,
+            14,
+            18
+        ],
+        "numElitesVariance": [
+            2,
+            3,
+            4
+        ]
+    }
+]

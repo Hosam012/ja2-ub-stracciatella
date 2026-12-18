@@ -1,0 +1,5 @@
+{
+    "name": "Jagged Alliance 2: Unfinished Business",
+    "description": "Built-in campaign, map, item, and mercenary data for Jagged Alliance 2: Unfinished Business (Tracona). Automatically activated when UB game files are detected.",
+    "version": "1.0.0"
+}

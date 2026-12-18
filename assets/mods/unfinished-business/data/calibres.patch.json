@@ -1,0 +1,16 @@
+[
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "index": 17,
+            "internalName": "AMMO50",
+            "name": ".50 cal",
+            "bobbyRaysName": ".50 cal",
+            "sound": "sounds/weapons/7,62 nato single shot.wav",
+            "silencedSound": "sounds/weapons/silencer 03.wav",
+            "showInHelpText": true,
+            "monsterWeapon": false
+        }
+    }
+]

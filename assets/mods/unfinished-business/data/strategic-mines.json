@@ -1,0 +1,49 @@
+[
+    {
+        "entranceSector": "I13",
+        "associatedTown": "GRUMM",
+        "mineType": "GOLD_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": [
+            [
+                "I13",
+                1
+            ]
+        ]
+    },
+    {
+        "entranceSector": "A1",
+        "associatedTown": "ORTA",
+        "mineType": "SILVER_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": []
+    },
+    {
+        "entranceSector": "A2",
+        "associatedTown": "BALIME",
+        "mineType": "SILVER_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": []
+    },
+    {
+        "entranceSector": "A3",
+        "associatedTown": "MEDUNA",
+        "mineType": "SILVER_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": []
+    },
+    {
+        "entranceSector": "A4",
+        "associatedTown": "CHITZENA",
+        "mineType": "SILVER_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": []
+    },
+    {
+        "entranceSector": "A5",
+        "associatedTown": "OMERTA",
+        "mineType": "GOLD_MINE",
+        "minimumMineProduction": 0,
+        "mineSectors": []
+    }
+]

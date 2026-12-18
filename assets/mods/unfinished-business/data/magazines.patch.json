@@ -1,0 +1,152 @@
+[
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 116,
+            "internalName": "UB_CLIP50_5",
+            "calibre": "AMMO50",
+            "capacity": 5,
+            "ammoType": "AMMO_AP",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 32
+                },
+                "big": {
+                    "path": "bigitems/p1item32.sti"
+                }
+            },
+            "ubWeight": 6,
+            "ubPerPocket": 4,
+            "usPrice": 250,
+            "ubCoolness": 8,
+            "bMetal": true,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 33
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 117,
+            "internalName": "UB_CLIP9_50",
+            "calibre": "AMMO9",
+            "capacity": 50,
+            "ammoType": "AMMO_REGULAR",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 32
+                },
+                "big": {
+                    "path": "bigitems/p1item32.sti"
+                }
+            },
+            "ubWeight": 5,
+            "ubPerPocket": 4,
+            "usPrice": 75,
+            "ubCoolness": 5,
+            "bMetal": true,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 33
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 118,
+            "internalName": "UB_CLIP9_50_AP",
+            "calibre": "AMMO9",
+            "capacity": 50,
+            "ammoType": "AMMO_AP",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 32
+                },
+                "big": {
+                    "path": "bigitems/p1item32.sti"
+                }
+            },
+            "ubWeight": 5,
+            "ubPerPocket": 4,
+            "usPrice": 110,
+            "ubCoolness": 6,
+            "bMetal": true,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 33
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 119,
+            "internalName": "UB_CLIP9_50_HP",
+            "calibre": "AMMO9",
+            "capacity": 50,
+            "ammoType": "AMMO_HP",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 32
+                },
+                "big": {
+                    "path": "bigitems/p1item32.sti"
+                }
+            },
+            "ubWeight": 5,
+            "ubPerPocket": 4,
+            "usPrice": 110,
+            "ubCoolness": 6,
+            "bMetal": true,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 33
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 120,
+            "internalName": "UB_CLIP9_20_VAL",
+            "calibre": "AMMO9",
+            "capacity": 20,
+            "ammoType": "AMMO_AP",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 32
+                },
+                "big": {
+                    "path": "bigitems/p1item32.sti"
+                }
+            },
+            "ubWeight": 4,
+            "ubPerPocket": 4,
+            "usPrice": 90,
+            "ubCoolness": 7,
+            "bMetal": true,
+            "bSinks": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 33
+            }
+        }
+    }
+]

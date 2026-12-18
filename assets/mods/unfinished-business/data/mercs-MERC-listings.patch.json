@@ -1,0 +1,24 @@
+[
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "profile": "CARLOS",
+            "bioIndex": 11,
+            "minTotalSpending": 0,
+            "minDays": 0,
+            "quotes": []
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "profile": "IRA",
+            "bioIndex": 12,
+            "minTotalSpending": 0,
+            "minDays": 0,
+            "quotes": []
+        }
+    }
+]

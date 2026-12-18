@@ -1,0 +1,58 @@
+[
+    {
+        "sector": "H8",
+        "composition": "OMERTA_WELCOME_WAGON"
+    },
+    {
+        "sector": "H9",
+        "composition": "ROADBLOCK"
+    },
+    {
+        "sector": "H10",
+        "composition": "DRASSEN_DEFENCE"
+    },
+    {
+        "sector": "H11",
+        "composition": "DRASSEN_DEFENCE"
+    },
+    {
+        "sector": "I9",
+        "composition": "ROADBLOCK"
+    },
+    {
+        "sector": "I10",
+        "composition": "SANMONA_SMALL"
+    },
+    {
+        "sector": "I11",
+        "composition": "CAMBRIA_DEFENCE"
+    },
+    {
+        "sector": "I12",
+        "composition": "ALMA_DEFENCE"
+    },
+    {
+        "sector": "I13",
+        "composition": "ALMA_MINE"
+    },
+    {
+        "sector": "J11",
+        "composition": "CAMBRIA_DEFENCE"
+    },
+    {
+        "sector": "J12",
+        "composition": "LEVEL3_DEFENCE"
+    },
+    {
+        "sector": "J13",
+        "composition": "ORTA_DEFENCE"
+    },
+    {
+        "sector": "K15",
+        "composition": "MEDUNA_DEFENCE"
+    },
+    {
+        "sector": "K16",
+        "composition": "LEVEL2_DEFENCE"
+    }
+]

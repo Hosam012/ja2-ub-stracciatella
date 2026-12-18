@@ -1,0 +1,42 @@
+[
+    {
+        "sector": "I13",
+        "sectorLevel": 1,
+        "landType": "TUNNEL"
+    },
+    {
+        "sector": "J13",
+        "sectorLevel": 1,
+        "landType": "TUNNEL"
+    },
+    {
+        "sector": "J14",
+        "sectorLevel": 1,
+        "landType": "TUNNEL"
+    },
+    {
+        "sector": "K14",
+        "sectorLevel": 1,
+        "landType": "TUNNEL"
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 1,
+        "landType": "ORTA_BASEMENT"
+    },
+    {
+        "sector": "K15",
+        "sectorLevel": 2,
+        "landType": "ORTA_BASEMENT"
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 2,
+        "landType": "SHELTER"
+    },
+    {
+        "sector": "L15",
+        "sectorLevel": 3,
+        "landType": "SHELTER"
+    }
+]

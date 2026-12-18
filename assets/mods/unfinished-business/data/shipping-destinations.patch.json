@@ -1,0 +1,17 @@
+[
+    {
+        "op": "replace",
+        "path": "/2/deliverySector",
+        "value": "I10"
+    },
+    {
+        "op": "replace",
+        "path": "/2/deliverySectorGridNo",
+        "value": 12080
+    },
+    {
+        "op": "replace",
+        "path": "/7/canDeliver",
+        "value": false
+    }
+]
