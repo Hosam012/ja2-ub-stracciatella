@@ -70,13 +70,16 @@ jobs:
 
     - name: Build Android APK
       shell: bash
-      run: ${{ github.workspace }}/.ci/ci-build.sh 2>&1
+      run: |
+        sccache --start-server || true
+        ${{ github.workspace }}/.ci/ci-build.sh 2>&1
       env:
         CI_NAME: Android-UB
         CI_OS: ubuntu-22.04
         CI_TARGET: android
         CI_REF: ${{ github.ref }}
         GITHUB_ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SCCACHE_IDLE_TIMEOUT: 0
 
     - name: Upload JA2-UB Android APK
       uses: actions/upload-artifact@v6
