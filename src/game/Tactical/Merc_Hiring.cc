@@ -510,6 +510,13 @@ static void CheckForValidArrivalSector(void)
 
 	sSectorGridNo = g_merc_arrive_sector.AsStrategicIndex();
 
+	// JA2: Unfinished Business always drops mercs at the H7 Crash Site (never reroute to Varrez I10)
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") &&
+			g_merc_arrive_sector == SGPSector(gamepolicy(start_sector)))
+	{
+		return;
+	}
+
 	// Check if valid...
 	if ( !StrategicMap[ sSectorGridNo ].fEnemyControlled )
 	{
