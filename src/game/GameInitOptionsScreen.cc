@@ -1,11 +1,13 @@
 #include "Button_Sound_Control.h"
 #include "Button_System.h"
+#include "ContentManager.h"
 #include "Cursor_Control.h"
 #include "Cursors.h"
 #include "Directories.h"
 #include "Fade_Screen.h"
 #include "Font.h"
 #include "Font_Control.h"
+#include "GameInstance.h"
 #include "Object_Cache.h"
 #include "Options_Screen.h"
 #include "GameSettings.h"
@@ -134,6 +136,7 @@ static UINT8 gubGameOptionScreenHandler = GIO_NOTHING;
 static ScreenID gubGIOExitScreen = GAME_INIT_OPTIONS_SCREEN;
 
 static cache_key_t const guiGIOMainBackGroundImage{ INTERFACEDIR "/optionsscreenbackground.sti" };
+static constexpr char const* UB_GIO_BACKGROUND = INTERFACEDIR "/mm24background.sti";
 
 
 // Done Button
@@ -327,7 +330,10 @@ static void ExitGIOScreen()
 	gfGIOButtonsAllocated = FALSE;
 
 	// Delete the main options screen background.
-	RemoveVObject(guiGIOMainBackGroundImage);
+	if (!GCM->doesGameResExists(UB_GIO_BACKGROUND))
+	{
+		RemoveVObject(guiGIOMainBackGroundImage);
+	}
 
 	RemoveButton(guiGIOCancelButton);
 	RemoveButton(guiGIODoneButton);
@@ -414,7 +420,14 @@ static void RenderGIOScreen(void)
 {
 	UINT16		usPosY;
 
-	BltVideoObject(FRAME_BUFFER, guiGIOMainBackGroundImage, 0, STD_SCREEN_X, STD_SCREEN_Y);
+	if (GCM->doesGameResExists(UB_GIO_BACKGROUND))
+	{
+		BltVideoSurfaceOnce(FRAME_BUFFER, UB_GIO_BACKGROUND, STD_SCREEN_X, STD_SCREEN_Y);
+	}
+	else
+	{
+		BltVideoObject(FRAME_BUFFER, guiGIOMainBackGroundImage, 0, STD_SCREEN_X, STD_SCREEN_Y);
+	}
 
 	//Shade the background
 	FRAME_BUFFER->ShadowRect(STD_SCREEN_X + 48, STD_SCREEN_Y + 55, STD_SCREEN_X + 592, STD_SCREEN_Y + 408); //358

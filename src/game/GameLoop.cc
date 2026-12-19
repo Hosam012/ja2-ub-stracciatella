@@ -222,31 +222,49 @@ try
 }
 catch (std::exception const& e)
 {
+	SLOGE("Unhandled exception in GameLoop (screen={}): {}", static_cast<int>(guiCurrentScreen), e.what());
 	guiPreviousOptionScreen = guiCurrentScreen;
 	char const* what = "file";
 	ST::string success = "failed";
 	char const* attach = "";
 
-	if (guiCurrentScreen != MAINMENU_SCREEN)
+	bool const canEmergencySave =
+		guiCurrentScreen != MAINMENU_SCREEN &&
+		guiCurrentScreen != INIT_SCREEN &&
+		guiCurrentScreen != INTRO_SCREEN &&
+		guiCurrentScreen != GAME_INIT_OPTIONS_SCREEN;
+
+	if (canEmergencySave)
 	{
-		if (gfEditMode && GameMode::getInstance()->isEditorMode())
+		try
 		{
-			what = "map";
-			if (SaveWorldAbsolute("error.dat"))
+			if (gfEditMode && GameMode::getInstance()->isEditorMode())
 			{
-				success = "succeeded (error.dat)";
-				attach = " Do not forget to attach the map.";
+				what = "map";
+				if (SaveWorldAbsolute("error.dat"))
+				{
+					success = "succeeded (error.dat)";
+					attach = " Do not forget to attach the map.";
+				}
+			}
+			else
+			{
+				what = "savegame";
+				auto saveName = GetErrorSaveName();
+				if (SaveGame(saveName, "error savegame"))
+				{
+					success = ST::format("succeeded ({}.sav)", saveName);
+					attach = " Do not forget to attach the savegame.";
+				}
 			}
 		}
-		else
+		catch (std::exception const& saveErr)
 		{
-			what = "savegame";
-			auto saveName = GetErrorSaveName();
-			if (SaveGame(saveName, "error savegame"))
-			{
-				success = ST::format("succeeded ({}.sav)", saveName);
-				attach = " Do not forget to attach the savegame.";
-			}
+			SLOGE("Emergency save failed: {}", saveErr.what());
+		}
+		catch (...)
+		{
+			SLOGE("Emergency save failed with unknown exception");
 		}
 	}
 	ST::string msg = ST::format(

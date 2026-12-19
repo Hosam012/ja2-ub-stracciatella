@@ -195,7 +195,14 @@ void PreloadExternalNPCFaces()
 
 	for (size_t i = 0; i < lengthof(preloadedExternalNPCFaces); i++)
 	{
-		LoadExternalNPCFace(preloadedExternalNPCFaces[i]);
+		ProfileID const pid = preloadedExternalNPCFaces[i];
+		ST::string const faceFile = ST::format(FACESDIR "/{02d}.sti", GetProfile(pid).ubFaceIndex);
+		if (!GCM->doesGameResExists(faceFile))
+		{
+			SLOGD("Skipping preload of missing external NPC face '{}' (profile {})", faceFile, pid);
+			continue;
+		}
+		LoadExternalNPCFace(pid);
 	}
 }
 

@@ -136,6 +136,20 @@ FACETYPE& InitFace(const ProfileID id, SOLDIERTYPE* const s, const UINT32 uiInit
 	INT32 const face_id = HERVE <= id && id <= CARLO ? HERVE : p.ubFaceIndex;
 
 	ST::string ImageFile = ST::format(face_file.c_str(), face_id);
+	if (!GCM->doesGameResExists(ImageFile))
+	{
+		ST::string const smallFallback = ST::format(FACESDIR "/{02d}.sti", face_id);
+		if (GCM->doesGameResExists(smallFallback))
+		{
+			SLOGW("Missing face '{}', falling back to '{}'", ImageFile, smallFallback);
+			ImageFile = smallFallback;
+		}
+		else if (GCM->doesGameResExists(FACESDIR "/placeholder.sti"))
+		{
+			SLOGW("Missing face '{}', falling back to placeholder", ImageFile);
+			ImageFile = FACESDIR "/placeholder.sti";
+		}
+	}
 	SGPVObject* const vo = AddVideoObjectFromFile(ImageFile);
 
 	f = FACETYPE{};
