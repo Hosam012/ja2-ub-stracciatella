@@ -19,6 +19,7 @@
 
 #include "ContentManager.h"
 #include "GameInstance.h"
+#include "SGPFile.h"
 
 #include <string_theory/string>
 
@@ -677,7 +678,13 @@ static FileRecordWidth* CreateWidthRecordsForAruloIntelFile(void);
 static void HandleSpecialFiles(void)
 {
 	FileRecordWidth*  const width_list = CreateWidthRecordsForAruloIntelFile();
-	AutoStringList    const head(LoadStringsIntoFileList(BINARYDATADIR "/ris.edt", 0, LENGTH_OF_ENRICO_FILE));
+	size_t file_records = LENGTH_OF_ENRICO_FILE;
+	{
+		AutoSGPFile risFile(GCM->openGameResForReading(BINARYDATADIR "/ris.edt"));
+		size_t const max_records = risFile->size() / (FILE_STRING_SIZE * 2);
+		if (max_records < file_records) file_records = max_records;
+	}
+	AutoStringList    const head(LoadStringsIntoFileList(BINARYDATADIR "/ris.edt", 0, file_records));
 	FileString const* const start      = GetFirstStringOnThisPage(head, FILES_TEXT_FONT, 350, FILE_GAP, giFilesPage, MAX_FILE_MESSAGE_PAGE_SIZE, width_list);
 	ClearOutWidthRecordsList(width_list);
 

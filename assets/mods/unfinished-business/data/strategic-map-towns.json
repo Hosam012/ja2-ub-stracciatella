@@ -36,7 +36,7 @@
         "militiaMapBaseSector": "I12",
         "townPoint": {
             "x": 116,
-            "y": 84
+            "y": 79
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -48,8 +48,8 @@
         ],
         "militiaMapBaseSector": "I13",
         "townPoint": {
-            "x": 138,
-            "y": 85
+            "x": 142,
+            "y": 90
         },
         "isMilitiaTrainingAllowed": false
     },

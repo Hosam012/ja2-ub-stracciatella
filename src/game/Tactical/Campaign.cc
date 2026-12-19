@@ -1205,8 +1205,11 @@ UINT8 CurrentPlayerProgressPercentage(void)
 	// figure out the player's potential mine income
 	uiPossibleIncome = CalcMaxPlayerIncomeFromMines();
 
-	// either of these indicates a critical failure of some sort
-	Assert(uiPossibleIncome > 0);
+	// either of these indicates a critical failure of some sort (mines may be disabled in UB/mods)
+	if (PROGRESS_PORTION_INCOME > 0)
+	{
+		Assert(uiPossibleIncome > 0);
+	}
 	Assert(uiCurrentIncome <= uiPossibleIncome);
 
 	// for a rough guess as to how well the player is doing,
