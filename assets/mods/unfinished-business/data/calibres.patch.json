@@ -12,5 +12,19 @@
             "showInHelpText": true,
             "monsterWeapon": false
         }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "index": 18,
+            "internalName": "AMMO9H",
+            "name": "9mm Heavy",
+            "bobbyRaysName": "9mm Heavy",
+            "sound": "sounds/weapons/silencer 02.wav",
+            "silencedSound": "sounds/weapons/silencer 02.wav",
+            "showInHelpText": true,
+            "monsterWeapon": false
+        }
     }
 ]

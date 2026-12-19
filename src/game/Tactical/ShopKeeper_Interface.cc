@@ -3410,6 +3410,27 @@ static void MoveAllArmsDealersItemsInOfferAreaToPlayersOfferArea(void)
 					gArmsDealerStatus[ gbSelectedArmsDealerID ].ubSpecificDealerFlags |= ARMS_DEALER_FLAG__FRANZ_HAS_SOLD_VIDEO_CAMERA_TO_PLAYER;
 				}
 
+				if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+				{
+					const UINT8 dealerProfile = GCM->getDealer(gbSelectedArmsDealerID)->profileID;
+					if (dealerProfile == DARREL) // Betty in UB (Varrez I10)
+					{
+						SetFactTrue(static_cast<Fact>(403)); // Player bought something from Betty
+						if (a->sItemIndex == 328 || a->sItemIndex == 329 || a->sItemIndex == 330)
+						{
+							SetFactTrue(static_cast<Fact>(404)); // Player bought 1 of Tex's videos
+						}
+					}
+					else if (dealerProfile == PERKO) // Raul in UB (Varrez I11)
+					{
+						SetFactTrue(static_cast<Fact>(407)); // Player bought something from Raul
+						if (a->sItemIndex == 43)
+						{
+							SetFactTrue(static_cast<Fact>(409)); // Player bought Barrett from Raul
+						}
+					}
+				}
+
 				OnItemTransacted((INT8)gbSelectedArmsDealerID, a->sItemIndex, TRUE);
 			}
 

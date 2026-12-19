@@ -13,6 +13,7 @@
 #include "ContentMusic.h"
 #include "Debug.h"
 #include "Dialogue_Control.h"
+#include "Directories.h"
 #include "Drugs_And_Alcohol.h"
 #include "End_Game.h"
 #include "Event_Pump.h"
@@ -2453,6 +2454,10 @@ void HandleNPCTeamMemberDeath(SOLDIERTYPE* const pSoldierOld)
 		if (pSoldierOld->ubBodyType == QUEENMONSTER && killer != NULL)
 		{
 			BeginHandleQueenBitchDeath(killer, pSoldierOld->sGridNo, pSoldierOld->bLevel);
+		}
+		if (pSoldierOld->ubProfile == QUEEN && GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+		{
+			BeginHandleDeidrannaDeath(killer, pSoldierOld->sGridNo, pSoldierOld->bLevel);
 		}
 
 		if (pSoldierOld->bTeam == ENEMY_TEAM)

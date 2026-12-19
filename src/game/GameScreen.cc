@@ -353,7 +353,7 @@ ScreenID MainGameScreenHandle(void)
 	{
 		gfGameScreenLocateToSoldier = FALSE;
 		INT16 const heliGridNo = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")
-			? 15587
+			? 16066
 			: gMapInformation.sNorthGridNo;
 		InternalLocateGridNo( heliGridNo, TRUE );
 

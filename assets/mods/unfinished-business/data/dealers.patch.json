@@ -1,0 +1,33 @@
+[
+    {
+        "op": "replace",
+        "path": "/2",
+        "value": {
+            "profile": "DARREL",
+            "type": "BUYS_SELLS",
+            "buyingPrice": 0.75,
+            "sellingPrice": 1.25,
+            "initialCash": 5000,
+            "flags": [
+                "SOME_USED_ITEMS",
+                "GIVES_CHANGE",
+                "BUYS_EVERYTHING"
+            ]
+        }
+    },
+    {
+        "op": "replace",
+        "path": "/16",
+        "value": {
+            "profile": "PERKO",
+            "type": "BUYS_SELLS",
+            "buyingPrice": 0.75,
+            "sellingPrice": 1.25,
+            "initialCash": 15000,
+            "flags": [
+                "SOME_USED_ITEMS",
+                "GIVES_CHANGE"
+            ]
+        }
+    }
+]

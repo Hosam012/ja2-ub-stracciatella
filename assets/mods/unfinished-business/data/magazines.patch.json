@@ -1,31 +1,62 @@
 [
     {
+        "op": "replace",
+        "path": "/44",
+        "value": {
+            "itemIndex": 115,
+            "internalName": "CLIPFLAME",
+            "calibre": "AMMOFLAME",
+            "capacity": 1,
+            "ammoType": "AMMO_REGULAR",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 60
+                },
+                "big": {
+                    "path": "bigitems/gun60.sti"
+                }
+            },
+            "ubWeight": 25,
+            "ubPerPocket": 4,
+            "usPrice": 10,
+            "ubCoolness": 0,
+            "bMetal": true,
+            "bSinks": true,
+            "bNotBuyable": true,
+            "tileGraphic": {
+                "type": "GUNS",
+                "subIndex": 61
+            }
+        }
+    },
+    {
         "op": "add",
         "path": "/-",
         "value": {
             "itemIndex": 116,
-            "internalName": "UB_CLIP50_5",
+            "internalName": "UB_CLIP50_11",
             "calibre": "AMMO50",
-            "capacity": 5,
+            "capacity": 11,
             "ammoType": "AMMO_AP",
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 32
+                    "subImageIndex": 138
                 },
                 "big": {
-                    "path": "bigitems/p1item32.sti"
+                    "path": "bigitems/p1item138.sti"
                 }
             },
-            "ubWeight": 6,
+            "ubWeight": 9,
             "ubPerPocket": 4,
-            "usPrice": 250,
-            "ubCoolness": 8,
+            "usPrice": 300,
+            "ubCoolness": 7,
             "bMetal": true,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 33
+                "subIndex": 139
             }
         }
     },
@@ -41,21 +72,21 @@
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 32
+                    "subImageIndex": 139
                 },
                 "big": {
-                    "path": "bigitems/p1item32.sti"
+                    "path": "bigitems/p1item139.sti"
                 }
             },
-            "ubWeight": 5,
+            "ubWeight": 8,
             "ubPerPocket": 4,
-            "usPrice": 75,
-            "ubCoolness": 5,
+            "usPrice": 50,
+            "ubCoolness": 6,
             "bMetal": true,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 33
+                "subIndex": 140
             }
         }
     },
@@ -71,21 +102,21 @@
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 32
+                    "subImageIndex": 140
                 },
                 "big": {
-                    "path": "bigitems/p1item32.sti"
+                    "path": "bigitems/p1item140.sti"
                 }
             },
-            "ubWeight": 5,
+            "ubWeight": 8,
             "ubPerPocket": 4,
-            "usPrice": 110,
-            "ubCoolness": 6,
+            "usPrice": 50,
+            "ubCoolness": 7,
             "bMetal": true,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 33
+                "subIndex": 141
             }
         }
     },
@@ -101,21 +132,21 @@
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 32
+                    "subImageIndex": 141
                 },
                 "big": {
-                    "path": "bigitems/p1item32.sti"
+                    "path": "bigitems/p1item141.sti"
                 }
             },
-            "ubWeight": 5,
+            "ubWeight": 8,
             "ubPerPocket": 4,
-            "usPrice": 110,
-            "ubCoolness": 6,
+            "usPrice": 50,
+            "ubCoolness": 7,
             "bMetal": true,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 33
+                "subIndex": 142
             }
         }
     },
@@ -124,28 +155,28 @@
         "path": "/-",
         "value": {
             "itemIndex": 120,
-            "internalName": "UB_CLIP9_20_VAL",
-            "calibre": "AMMO9",
+            "internalName": "UB_CLIP9H_20",
+            "calibre": "AMMO9H",
             "capacity": 20,
             "ammoType": "AMMO_AP",
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 32
+                    "subImageIndex": 142
                 },
                 "big": {
-                    "path": "bigitems/p1item32.sti"
+                    "path": "bigitems/p1item142.sti"
                 }
             },
             "ubWeight": 4,
             "ubPerPocket": 4,
-            "usPrice": 90,
+            "usPrice": 60,
             "ubCoolness": 7,
             "bMetal": true,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 33
+                "subIndex": 143
             }
         }
     }

@@ -10,23 +10,23 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 61
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun61.sti"
                 }
             },
-            "ubWeight": 2,
-            "ubPerPocket": 4,
-            "usPrice": 50,
+            "ubWeight": 1,
+            "ubPerPocket": 1,
+            "usPrice": 20,
             "ubCoolness": 1,
             "bReliability": 0,
             "bRepairEase": 0,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 62
             }
         }
     },
@@ -41,23 +41,23 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 62
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun62.sti"
                 }
             },
-            "ubWeight": 2,
-            "ubPerPocket": 4,
-            "usPrice": 50,
+            "ubWeight": 1,
+            "ubPerPocket": 1,
+            "usPrice": 20,
             "ubCoolness": 1,
             "bReliability": 0,
             "bRepairEase": 0,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 63
             }
         }
     },
@@ -72,23 +72,55 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 63
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun63.sti"
                 }
             },
-            "ubWeight": 2,
-            "ubPerPocket": 4,
-            "usPrice": 50,
+            "ubWeight": 1,
+            "ubPerPocket": 1,
+            "usPrice": 20,
             "ubCoolness": 1,
             "bReliability": 0,
             "bRepairEase": 0,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 64
+            }
+        }
+    },
+    {
+        "op": "add",
+        "path": "/-",
+        "value": {
+            "itemIndex": 331,
+            "internalName": "UB_LAPTOP_TRANSMITTER",
+            "usItemClass": 268435456,
+            "ubClassIndex": 0,
+            "ubCursor": 1,
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 64
+                },
+                "big": {
+                    "path": "bigitems/gun64.sti"
+                }
+            },
+            "ubWeight": 1,
+            "ubPerPocket": 4,
+            "usPrice": 100,
+            "ubCoolness": 10,
+            "bReliability": 0,
+            "bRepairEase": 0,
+            "bSinks": true,
+            "bElectronic": true,
+            "tileGraphic": {
+                "type": "GUNS",
+                "subIndex": 65
             }
         }
     },
@@ -103,23 +135,24 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 66
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun66.sti"
                 }
             },
-            "ubWeight": 4,
+            "ubWeight": 10,
             "ubPerPocket": 4,
-            "usPrice": 80,
-            "ubCoolness": 1,
+            "usPrice": 25,
+            "ubCoolness": 5,
             "bReliability": 0,
             "bRepairEase": 0,
+            "bDamageable": true,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 67
             }
         }
     },
@@ -134,23 +167,24 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 67
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun67.sti"
                 }
             },
             "ubWeight": 1,
-            "ubPerPocket": 4,
-            "usPrice": 60,
-            "ubCoolness": 1,
+            "ubPerPocket": 8,
+            "usPrice": 50,
+            "ubCoolness": 2,
             "bReliability": 0,
             "bRepairEase": 0,
+            "bDamageable": true,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 68
             }
         }
     },
@@ -165,23 +199,24 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 69
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun69.sti"
                 }
             },
-            "ubWeight": 3,
-            "ubPerPocket": 4,
-            "usPrice": 100,
+            "ubWeight": 10,
+            "ubPerPocket": 2,
+            "usPrice": 25,
             "ubCoolness": 1,
             "bReliability": 0,
             "bRepairEase": 0,
+            "bDamageable": true,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 70
             }
         }
     },
@@ -196,23 +231,24 @@
             "ubCursor": 1,
             "inventoryGraphics": {
                 "small": {
-                    "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "path": "interface/mdguns.sti",
+                    "subImageIndex": 68
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/gun68.sti"
                 }
             },
-            "ubWeight": 10,
-            "ubPerPocket": 4,
-            "usPrice": 100,
+            "ubWeight": 8,
+            "ubPerPocket": 2,
+            "usPrice": 15,
             "ubCoolness": 1,
             "bReliability": 0,
             "bRepairEase": 0,
+            "bDamageable": true,
             "bSinks": true,
             "tileGraphic": {
-                "type": "P1ITEMS",
-                "subIndex": 74
+                "type": "GUNS",
+                "subIndex": 69
             }
         }
     },
@@ -228,22 +264,22 @@
             "inventoryGraphics": {
                 "small": {
                     "path": "interface/mdp1items.sti",
-                    "subImageIndex": 73
+                    "subImageIndex": 144
                 },
                 "big": {
-                    "path": "bigitems/p1item73.sti"
+                    "path": "bigitems/p1item144.sti"
                 }
             },
             "ubWeight": 1,
-            "ubPerPocket": 4,
-            "usPrice": 10,
-            "ubCoolness": 1,
+            "ubPerPocket": 1,
+            "usPrice": 1,
+            "ubCoolness": 10,
             "bReliability": 0,
             "bRepairEase": 0,
             "bSinks": true,
             "tileGraphic": {
                 "type": "P1ITEMS",
-                "subIndex": 74
+                "subIndex": 145
             }
         }
     }

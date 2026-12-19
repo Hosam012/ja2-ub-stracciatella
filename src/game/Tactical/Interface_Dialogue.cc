@@ -4054,6 +4054,43 @@ add_log:
 			case NPC_ACTION_WALTER_GIVEN_MONEY:
 				WalterGivenMoney(static_cast<NPCAction>(usActionCode), *params);
 				break;
+
+			case NPC_ACTION_UB_JERRY_CRASH_INTRO:
+				TriggerNPCRecord(ubTargetNPC, 11);
+				break;
+
+			case NPC_ACTION_UB_JERRY_AFTER_CRASH:
+				DeleteTalkingMenu();
+				break;
+
+			case NPC_ACTION_UB_MET_NPC:
+			case NPC_ACTION_UB_TEX_RECRUIT:
+				// Handled cleanly by UB NPC scripts
+				break;
+
+			case NPC_ACTION_UB_TEX_INTRO:
+				HandleNPCDoAction(ubTargetNPC, NPC_ACTION_FACE_CLOSEST_PLAYER, ubQuoteNum);
+				break;
+
+			case NPC_ACTION_UB_BETTY_BLOODCAT_QUEST:
+				DeleteTalkingMenu();
+				EnterShopKeeperInterfaceScreen(gTalkPanel.ubCharNum);
+				break;
+
+			case NPC_ACTION_UB_BIGGINS_HOSTILE:
+			case NPC_ACTION_UB_RAUL_BLOWS_UP:
+			{
+				SOLDIERTYPE* const pSoldier = FindSoldierByProfileID(ubTargetNPC);
+				if (pSoldier)
+				{
+					pSoldier->bNeutral = FALSE;
+					pSoldier->bSide = Side::ENEMY;
+				}
+				DeleteTalkingMenu();
+				EnterCombatMode(ENEMY_TEAM);
+				break;
+			}
+
 			default:
 				SLOGD("No code support for NPC action {}", usActionCode);
 				break;

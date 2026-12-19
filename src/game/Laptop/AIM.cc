@@ -1,7 +1,9 @@
 #include "Cursors.h"
+#include "ContentManager.h"
 #include "Directories.h"
 #include "EDT.h"
 #include "Font.h"
+#include "GameInstance.h"
 #include "GameRes.h"
 #include "Laptop.h"
 #include "AIM.h"
@@ -755,6 +757,8 @@ static void SelectBannerRegionCallBack(MOUSE_REGION* pRegion, UINT32 iReason)
 {
 	if (iReason & MSYS_CALLBACK_REASON_POINTER_UP)
 	{
+		if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+			return;
 		if( gubCurrentAdvertisment == AIM_AD_FLOWER_SHOP )
 			GoToWebPage( FLORIST_BOOKMARK );
 		else if( gubCurrentAdvertisment == AIM_AD_INSURANCE_AD )

@@ -1763,6 +1763,7 @@ void GoToWebPage(INT32 iPageId)
 	gfShowBookmarks   = FALSE;
 	fReDrawScreenFlag = TRUE;
 
+	const bool isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
 	switch (iPageId)
 	{
 		case AIM_BOOKMARK:
@@ -1771,8 +1772,8 @@ void GoToWebPage(INT32 iPageId)
 			break;
 
 		case BOBBYR_BOOKMARK:
-			guiCurrentWWWMode    = LAPTOP_MODE_BOBBY_R;
-			guiCurrentLaptopMode = LAPTOP_MODE_BOBBY_R;
+			guiCurrentWWWMode    = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_BOBBY_R;
+			guiCurrentLaptopMode = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_BOBBY_R;
 			break;
 
 		case IMP_BOOKMARK:
@@ -1797,18 +1798,18 @@ void GoToWebPage(INT32 iPageId)
 			break;
 
 		case FUNERAL_BOOKMARK:
-			guiCurrentWWWMode    = LAPTOP_MODE_FUNERAL;
-			guiCurrentLaptopMode = LAPTOP_MODE_FUNERAL;
+			guiCurrentWWWMode    = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_FUNERAL;
+			guiCurrentLaptopMode = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_FUNERAL;
 			break;
 
 		case FLORIST_BOOKMARK:
-			guiCurrentWWWMode    = LAPTOP_MODE_FLORIST;
-			guiCurrentLaptopMode = LAPTOP_MODE_FLORIST;
+			guiCurrentWWWMode    = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_FLORIST;
+			guiCurrentLaptopMode = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_FLORIST;
 			break;
 
 		case INSURANCE_BOOKMARK:
-			guiCurrentWWWMode    = LAPTOP_MODE_INSURANCE;
-			guiCurrentLaptopMode = LAPTOP_MODE_INSURANCE;
+			guiCurrentWWWMode    = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_INSURANCE;
+			guiCurrentLaptopMode = isUB ? LAPTOP_MODE_BROKEN_LINK : LAPTOP_MODE_INSURANCE;
 			break;
 
 		default: return;

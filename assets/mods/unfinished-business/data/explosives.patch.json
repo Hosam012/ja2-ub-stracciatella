@@ -1,0 +1,42 @@
+[
+    {
+        "op": "replace",
+        "path": "/23",
+        "value": {
+            "itemIndex": 154,
+            "internalName": "CREATURE_COCKTAIL",
+            "itemClass": "GRENADE",
+            "animation": "BLAST_1",
+            "calibre": "40MM_GRENADE",
+            "cursor": "INVALID",
+            "inventoryGraphics": {
+                "small": {
+                    "path": "interface/mdp1items.sti",
+                    "subImageIndex": 143
+                },
+                "big": {
+                    "path": "bigitems/p1item143.sti"
+                }
+            },
+            "lightEffect": {
+                "radius": 8,
+                "duration": 8
+            },
+            "noise": 0,
+            "volatility": 0,
+            "ubWeight": 10,
+            "ubPerPocket": 4,
+            "usPrice": 100,
+            "ubCoolness": 7,
+            "bReliability": 0,
+            "bRepairEase": -2,
+            "bDamageable": true,
+            "bRepairable": true,
+            "bMetal": true,
+            "tileGraphic": {
+                "type": "P1ITEMS",
+                "subIndex": 144
+            }
+        }
+    }
+]

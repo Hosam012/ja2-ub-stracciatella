@@ -13,6 +13,7 @@
 #include "Items.h"
 #include "Observable.h"
 #include "ContentManager.h"
+#include "Directories.h"
 #include "DealerInventory.h"
 #include "DealerModel.h"
 #include "GameInstance.h"
@@ -483,6 +484,23 @@ static void AdjustCertainDealersInventory(void)
 	if( !( gArmsDealerStatus[ ARMS_DEALER_FRANZ ].ubSpecificDealerFlags & ARMS_DEALER_FLAG__FRANZ_HAS_SOLD_VIDEO_CAMERA_TO_PLAYER ) )
 	{
 		GuaranteeAtLeastXItemsOfIndex( ARMS_DEALER_FRANZ, VIDEO_CAMERA, 1 );
+	}
+
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// Guarantee Betty (DARREL in ARMS_DEALER_KEITH slot) stocks UB quest items
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_KEITH, 328, 1); // Tex Videotape 1
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_KEITH, 329, 1); // Tex Videotape 2
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_KEITH, 330, 1); // Tex Videotape 3
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_KEITH, 331, 1); // Laptop Transmitter
+
+		// Guarantee Raul (PERKO in ARMS_DEALER_PERKO slot) stocks signature UB weapons & ammo
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 43, 1);  // Barrett M82A2
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 46, 1);  // L85A1
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 47, 1);  // TAR-21
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 116, 2); // .50 cal 11-rd clip
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 117, 2); // 9mm 50-rd clip
+		GuaranteeAtLeastXItemsOfIndex(ARMS_DEALER_PERKO, 120, 2); // 9mm Heavy 20-rd VAL clip
 	}
 
 	OnDealerInventoryUpdated();
@@ -2244,7 +2262,7 @@ UINT16 CalcValueOfItemToDealer(ArmsDealerID const ubArmsDealer, UINT16 const usI
 		return( 0 );
 	}
 
-	if ( ( ubArmsDealer == ARMS_DEALER_KEITH ) && ( GCM->getItem(usItemIndex)->getItemClass() & ( IC_GUN | IC_LAUNCHER ) ) )
+	if ( ( ubArmsDealer == ARMS_DEALER_KEITH ) && !GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") && ( GCM->getItem(usItemIndex)->getItemClass() & ( IC_GUN | IC_LAUNCHER ) ) )
 	{
 		// Keith won't buy guns until the Hillbillies are vanquished
 		if (!CheckFact(FACT_HILLBILLIES_KILLED, KEITH))

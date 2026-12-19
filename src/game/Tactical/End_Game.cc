@@ -32,6 +32,9 @@
 #include "Tactical_Save.h"
 #include "Fade_Screen.h"
 #include "ScreenIDs.h"
+#include "ContentManager.h"
+#include "Directories.h"
+#include "GameInstance.h"
 
 
 INT16 sStatueGridNos[] = { 13829, 13830, 13669, 13670 };
@@ -222,8 +225,23 @@ static void DoneFadeInKilledQueen(void)
 }
 
 
+static void DoneFadeOutEndCinematic(void);
+
+
 static void DoneFadeOutKilledQueen()
 {
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		ExitCombatMode();
+		gTacticalStatus.fLastBattleWon = TRUE;
+		gTacticalStatus.fEnemyInSector = FALSE;
+		EndQuest(QUEST_UB_DESTROY_MISSILES, gWorldSector);
+		SetMusicMode(MUSIC_TACTICAL_VICTORY);
+		EndQueenDeathEndgame();
+		DoneFadeOutEndCinematic();
+		return;
+	}
+
 	// Move current squad over
 	const SGPSector upstairs(3, MAP_ROW_P, 0);
 	FOR_EACH_IN_TEAM(i, OUR_TEAM)
