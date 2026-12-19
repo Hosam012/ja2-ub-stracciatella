@@ -2247,10 +2247,12 @@ void SetupNewStrategicGame()
 	AddEveryDayStrategicEvent(EVENT_HANDLE_INSURED_MERCS,             INSURANCE_UPDATE_TIME,  0);
 	// Daily update of mercs.
 	AddEveryDayStrategicEvent(EVENT_MERC_DAILY_UPDATE,                0,                      0);
-	// Daily mine production processing events.
-	AddEveryDayStrategicEvent(EVENT_SETUP_MINE_INCOME,                0,                      0);
-	// Daily checks for E-mail from Enrico.
-	AddEveryDayStrategicEvent(EVENT_ENRICO_MAIL,                      ENRICO_MAIL_TIME,       0);
+	// Daily mine production processing events & Enrico Arulco emails (not used in UB)
+	if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		AddEveryDayStrategicEvent(EVENT_SETUP_MINE_INCOME, 0,                0);
+		AddEveryDayStrategicEvent(EVENT_ENRICO_MAIL,       ENRICO_MAIL_TIME, 0);
+	}
 
 	// Hourly update of all sorts of things
 	AddPeriodStrategicEvent(EVENT_HOURLY_UPDATE,       60, 0);

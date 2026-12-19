@@ -6,6 +6,7 @@
 #include "Campaign_Types.h"
 #include "ContentManager.h"
 #include "Debug.h"
+#include "Directories.h"
 #include "Facts.h"
 #include "Game_Clock.h"
 #include "Game_Event_Hook.h"
@@ -1929,6 +1930,12 @@ static void UpgradeAdminsToTroops();
 //reinforcements, new patrol groups, planned assaults, etc.
 void EvaluateQueenSituation()
 {
+	// JA2: Unfinished Business uses static Tracona sector garrisons instead of Arulco's Queen AI
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		return;
+	}
+
 	INT32 iRandom, iWeight;
 	UINT32 uiOffset;
 	UINT16 usDefencePoints;

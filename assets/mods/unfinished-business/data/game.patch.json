@@ -22,16 +22,16 @@
     {
         "op": "replace",
         "path": "/starting_cash_easy",
-        "value": 25000
+        "value": 45000
     },
     {
         "op": "replace",
         "path": "/starting_cash_medium",
-        "value": 20000
+        "value": 35000
     },
     {
         "op": "replace",
         "path": "/starting_cash_hard",
-        "value": 15000
+        "value": 30000
     }
 ]

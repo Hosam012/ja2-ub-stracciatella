@@ -834,7 +834,8 @@ static void DrawCharacterInfo(SOLDIERTYPE const& s)
 	ST::string contract = gpStrategicString[STR_PB_NOTAPPLICABLE_ABBREVIATION];
 	if (s.bLife > 0)
 	{
-		if (s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY)
+		if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") &&
+			(s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY))
 		{
 			// Amount of time left on contract
 			INT32 time_remaining = s.iEndofContractTime - GetWorldTotalMin();

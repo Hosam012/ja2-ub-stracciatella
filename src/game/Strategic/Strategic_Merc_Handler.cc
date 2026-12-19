@@ -38,6 +38,7 @@
 #include "Quests.h"
 
 #include "ContentManager.h"
+#include "Directories.h"
 #include "GameInstance.h"
 #include "MercProfile.h"
 #include "WeaponModels.h"
@@ -150,13 +151,17 @@ void MercDailyUpdate()
 
 	/* add an event so the merc will say the departing warning (2 hours prior to
 	 * leaving).  Do so for all time slots they will depart from */
-	AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_1 - 2 * 60, 0);
-	AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_2 - 2 * 60, 0);
-	AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_3 - 2 * 60, 0);
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	if (!isUB)
+	{
+		AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_1 - 2 * 60, 0);
+		AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_2 - 2 * 60, 0);
+		AddSameDayStrategicEvent(EVENT_MERC_ABOUT_TO_LEAVE, MERC_ARRIVE_TIME_SLOT_3 - 2 * 60, 0);
 
-	AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_1, 0);
-	AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_2, 0);
-	AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_3, 0);
+		AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_1, 0);
+		AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_2, 0);
+		AddSameDayStrategicEvent(EVENT_BEGIN_CONTRACT_RENEWAL_SEQUENCE, MERC_ARRIVE_TIME_SLOT_3, 0);
+	}
 
 	FOR_EACH_IN_TEAM(s, OUR_TEAM)
 	{
@@ -257,7 +262,7 @@ void MercDailyUpdate()
 			}
 
 			DailyMoraleUpdate(s);
-			CheckIfMercGetsAnotherContract(*s);
+			if (!isUB) CheckIfMercGetsAnotherContract(*s);
 		}
 
 		// if active, here, & alive (POW is ok, don't care)
@@ -271,7 +276,7 @@ void MercDailyUpdate()
 
 	/* Determine for all MERC mercs, whether they should levae, because the
 	 * player refused to pay */
-	if (LaptopSaveInfo.gubPlayersMercAccountStatus == MERC_ACCOUNT_INVALID)
+	if (!isUB && LaptopSaveInfo.gubPlayersMercAccountStatus == MERC_ACCOUNT_INVALID)
 	{
 		FOR_EACH_IN_TEAM(s, OUR_TEAM)
 		{

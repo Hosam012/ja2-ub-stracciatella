@@ -513,6 +513,10 @@ static BOOLEAN ShouldTheMercSiteServerGoDown(void);
 
 void DailyUpdateOfMercSite()
 {
+	// JA2: Unfinished Business uses permanent one-time hiring with no daily M.E.R.C. billing
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+		return;
+
 	//if its the first day, leave
 	if (GetWorldDay() == 1)
 		return;

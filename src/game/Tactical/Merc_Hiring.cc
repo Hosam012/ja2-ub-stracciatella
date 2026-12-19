@@ -34,6 +34,7 @@
 #include "GamePolicy.h"
 #include "GameInstance.h"
 #include "ContentManager.h"
+#include "Directories.h"
 #include "Observable.h"
 
 #include <string_theory/string>
@@ -101,7 +102,7 @@ INT8 HireMerc(MERC_HIRE_STRUCT& h)
 	if (DidGameJustStart())
 	{
 		// OK, CHECK FOR FIRST GUY, GIVE HIM SPECIAL ITEM!
-		if (s->ubID == 0)
+		if (s->ubID == 0 && !GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
 		{
 			// OK, give this item to our merc!
 			CreateSpecialItem(s, LETTER);
@@ -112,7 +113,8 @@ INT8 HireMerc(MERC_HIRE_STRUCT& h)
 	}
 
 	// Record how long the merc will be gone for
-	p.bMercStatus = (UINT8)h.iTotalContractLength;
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	p.bMercStatus = isUB ? 14 : (UINT8)h.iTotalContractLength;
 
 	// Copy over insertion data
 	s->ubStrategicInsertionCode = h.ubInsertionCode;
@@ -125,7 +127,7 @@ INT8 HireMerc(MERC_HIRE_STRUCT& h)
 	ChangeSoldiersAssignment(s, IN_TRANSIT);
 
 	// Set the contract length
-	s->iTotalContractLength = h.iTotalContractLength;
+	s->iTotalContractLength = isUB ? 999 : h.iTotalContractLength;
 
 	// Reset the insurance values
 	s->iStartOfInsuranceContract       = 0;
@@ -140,12 +142,16 @@ INT8 HireMerc(MERC_HIRE_STRUCT& h)
 		h.uiTimeTillMercArrives = (STARTING_TIME + FIRST_ARRIVAL_DELAY) / NUM_SEC_IN_MIN;
 
 		//set when the merc's contract is finished
-		s->iEndofContractTime = GetMidnightOfFutureDayInMinutes(s->iTotalContractLength) + GetHourWhenContractDone(s) * 60;
+		s->iEndofContractTime = isUB
+			? (999 * 1440)
+			: (GetMidnightOfFutureDayInMinutes(s->iTotalContractLength) + GetHourWhenContractDone(s) * 60);
 	}
 	else
 	{
 		//set when the merc's contract is finished (+1 cause it takes a day for the merc to arrive)
-		s->iEndofContractTime = GetMidnightOfFutureDayInMinutes(1 + s->iTotalContractLength) + GetHourWhenContractDone(s) * 60;
+		s->iEndofContractTime = isUB
+			? (999 * 1440)
+			: (GetMidnightOfFutureDayInMinutes(1 + s->iTotalContractLength) + GetHourWhenContractDone(s) * 60);
 	}
 
 	// Set the time and ID of the last hired merc will arrive
@@ -166,7 +172,12 @@ INT8 HireMerc(MERC_HIRE_STRUCT& h)
 		s->ubWhatKindOfMercAmI = MERC_TYPE__AIM_MERC;
 
 		// Determine how much the contract is, and remember what type of contract he got
-		switch (h.iTotalContractLength)
+		if (isUB)
+		{
+			s->bTypeOfLastContract   = CONTRACT_EXTEND_2_WEEK;
+			s->iTimeCanSignElsewhere = s->iEndofContractTime;
+		}
+		else switch (h.iTotalContractLength)
 		{
 			case 1:
 				s->bTypeOfLastContract   = CONTRACT_EXTEND_1_DAY;

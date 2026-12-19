@@ -506,6 +506,10 @@ void AddPreReadEmail(INT32 iMessageOffset, INT32 iMessageLength, UINT8 ubSender,
 
 static ST::string LoadEMailText(UINT32 entry)
 {
+	if (entry >= EMAIL25_OFFSET_BASE && GCM->doesGameResExists(BINARYDATADIR "/email25.edt"))
+	{
+		return GCM->loadEncryptedString(BINARYDATADIR "/email25.edt", MAIL_STRING_SIZE * (entry - EMAIL25_OFFSET_BASE), MAIL_STRING_SIZE);
+	}
 	return GCM->loadEncryptedString(BINARYDATADIR "/email.edt", MAIL_STRING_SIZE * entry, MAIL_STRING_SIZE);
 }
 

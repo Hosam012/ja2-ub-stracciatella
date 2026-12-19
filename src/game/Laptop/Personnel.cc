@@ -2285,7 +2285,8 @@ static void DisplayEmploymentinformation(SOLDIERTYPE const& s)
 		{
 			case 0: //Remaining Contract:
 			{
-				if (s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY)
+				if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") &&
+					(s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY))
 				{
 					const UINT32 uiMinutesInDay = 24 * 60;
 					INT32 iTimeLeftOnContract = s.iEndofContractTime - GetWorldTotalMin();

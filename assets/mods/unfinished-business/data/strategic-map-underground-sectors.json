@@ -6,14 +6,14 @@
             "S"
         ],
         "numTroops": [
-            4,
-            6,
-            8
+            0,
+            0,
+            0
         ],
         "numTroopsVariance": [
-            1,
-            2,
-            2
+            0,
+            0,
+            0
         ]
     },
     {
@@ -24,14 +24,14 @@
             "E"
         ],
         "numTroops": [
-            6,
-            8,
-            10
+            0,
+            0,
+            0
         ],
         "numTroopsVariance": [
-            2,
-            2,
-            2
+            0,
+            0,
+            0
         ]
     },
     {
@@ -43,18 +43,13 @@
         ],
         "numTroops": [
             6,
-            8,
-            10
-        ],
-        "numElites": [
-            2,
-            3,
-            4
+            7,
+            8
         ],
         "numTroopsVariance": [
-            1,
-            2,
-            2
+            0,
+            0,
+            0
         ]
     },
     {
@@ -65,19 +60,14 @@
             "E"
         ],
         "numTroops": [
-            6,
             8,
-            10
-        ],
-        "numElites": [
-            3,
-            4,
-            6
+            10,
+            12
         ],
         "numTroopsVariance": [
-            2,
-            2,
-            2
+            0,
+            0,
+            0
         ]
     },
     {
@@ -87,14 +77,9 @@
             "W"
         ],
         "numTroops": [
-            8,
             10,
-            12
-        ],
-        "numElites": [
-            4,
-            6,
-            8
+            14,
+            18
         ],
         "numTroopsVariance": [
             2,
@@ -109,14 +94,9 @@
             "S"
         ],
         "numTroops": [
-            6,
-            8,
-            10
-        ],
-        "numElites": [
-            6,
-            8,
-            10
+            10,
+            14,
+            18
         ],
         "numTroopsVariance": [
             2,
@@ -131,14 +111,9 @@
             "N"
         ],
         "numTroops": [
-            4,
-            6,
-            8
-        ],
-        "numElites": [
-            8,
             10,
-            12
+            14,
+            18
         ],
         "numTroopsVariance": [
             2,
@@ -150,14 +125,14 @@
         "sector": "L15",
         "sectorLevel": 3,
         "numElites": [
-            10,
-            14,
-            18
+            16,
+            20,
+            24
         ],
         "numElitesVariance": [
             2,
-            3,
-            4
+            2,
+            2
         ]
     },
     {

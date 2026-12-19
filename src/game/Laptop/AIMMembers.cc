@@ -702,10 +702,13 @@ void RenderAIMMembers()
 	DrawTextToScreen(CharacterInfo[AIM_MEMBER_FEE],      FEE_X,          FEE_Y,          0,                  AIM_M_FONT_PREV_NEXT_CONTACT, AIM_M_FEE_CONTRACT_COLOR, FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 	DrawTextToScreen(CharacterInfo[AIM_MEMBER_CONTRACT], AIM_CONTRACT_X, AIM_CONTRACT_Y, AIM_CONTRACT_WIDTH, AIM_M_FONT_PREV_NEXT_CONTACT, AIM_M_FEE_CONTRACT_COLOR, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
 
-	//Draw pay period (day, week, 2 week)
-	DrawTextToScreen(CharacterInfo[AIM_MEMBER_1_DAY],   ONEDAY_X,  EXPLEVEL_Y,    AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
-	DrawTextToScreen(CharacterInfo[AIM_MEMBER_1_WEEK],  ONEWEEK_X, MARKSMAN_Y,    AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
-	DrawTextToScreen(CharacterInfo[AIM_MEMBER_2_WEEKS], TWOWEEK_X, MECHANAICAL_Y, AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
+	//Draw pay period (day, week, 2 week) -- UB uses a single permanent contract fee
+	if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		DrawTextToScreen(CharacterInfo[AIM_MEMBER_1_DAY],   ONEDAY_X,  EXPLEVEL_Y,    AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
+		DrawTextToScreen(CharacterInfo[AIM_MEMBER_1_WEEK],  ONEWEEK_X, MARKSMAN_Y,    AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
+		DrawTextToScreen(CharacterInfo[AIM_MEMBER_2_WEEKS], TWOWEEK_X, MECHANAICAL_Y, AIM_CONTRACT_WIDTH, AIM_M_FONT_STATIC_TEXT, AIM_M_COLOR_STATIC_TEXT, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
+	}
 
 	//Display AIM Member text
 	DrawTextToScreen(CharacterInfo[AIM_MEMBER_ACTIVE_MEMBERS], AIM_MEMBER_ACTIVE_TEXT_X, AIM_MEMBER_ACTIVE_TEXT_Y, AIM_MEMBER_ACTIVE_TEXT_WIDTH, AIM_MAINTITLE_FONT, AIM_M_ACTIVE_MEMBER_TITLE_COLOR, FONT_MCOLOR_BLACK, CENTER_JUSTIFIED);
@@ -802,9 +805,17 @@ static void SelectFaceMovementRegionCallBack(MOUSE_REGION* pRegion, UINT32 iReas
 static void UpdateMercInfo(void)
 {
 	//Display the salaries
-	DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].sSalary, FEE_WIDTH, FEE_X, HEALTH_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
-	DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].uiWeeklySalary, FEE_WIDTH, FEE_X, AGILITY_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
-	DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].uiBiWeeklySalary, FEE_WIDTH, FEE_X, DEXTERITY_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// JA2: Unfinished Business uses a single permanent one-time contract fee (stored in uiWeeklySalary)
+		DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].uiWeeklySalary, FEE_WIDTH, FEE_X, HEALTH_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT);
+	}
+	else
+	{
+		DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].sSalary, FEE_WIDTH, FEE_X, HEALTH_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
+		DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].uiWeeklySalary, FEE_WIDTH, FEE_X, AGILITY_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
+		DrawMoneyToScreen(gMercProfiles[gbCurrentSoldier].uiBiWeeklySalary, FEE_WIDTH, FEE_X, DEXTERITY_Y, AIM_M_NUMBER_FONT, AIM_M_COLOR_DYNAMIC_TEXT	);
+	}
 
 	//if medical deposit is required
 	if( gMercProfiles[gbCurrentSoldier].bMedicalDeposit )
@@ -1084,7 +1095,14 @@ static void BtnContractLengthButtonCallback(GUI_BUTTON *btn, UINT32 reason)
 	}
 	if (reason & MSYS_CALLBACK_REASON_POINTER_UP)
 	{
-		gubContractLength = btn->GetUserData();
+		if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+		{
+			gubContractLength = AIM_CONTRACT_LENGTH_ONE_WEEK;
+		}
+		else
+		{
+			gubContractLength = btn->GetUserData();
+		}
 		DisplaySelectLights();
 		guiMercAttitudeTime = GetJA2Clock();
 		DisplayMercChargeAmount();
@@ -1197,7 +1215,13 @@ static INT8 AimMemberHireMerc(void)
 
 	INT8  contract_type;
 	INT16 contract_length;
-	switch (gubContractLength)
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// Permanent contract for JA2: Unfinished Business
+		contract_type   = CONTRACT_EXTEND_2_WEEK;
+		contract_length = 999;
+	}
+	else switch (gubContractLength)
 	{
 		case AIM_CONTRACT_LENGTH_ONE_DAY:
 			contract_type   = CONTRACT_EXTEND_1_DAY;
@@ -1382,7 +1406,11 @@ static void DisplayMercChargeAmount(void)
 		INT32 amount;
 
 		// Get the salary rate
-		switch (gubContractLength)
+		if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+		{
+			amount = p.uiWeeklySalary;
+		}
+		else switch (gubContractLength)
 		{
 			case AIM_CONTRACT_LENGTH_ONE_DAY:   amount = p.sSalary;          break;
 			case AIM_CONTRACT_LENGTH_ONE_WEEK:  amount = p.uiWeeklySalary;   break;
@@ -2429,14 +2457,22 @@ static void InitDeleteVideoConferencePopUp(void)
 			// Contract Length button
 			BUTTON_PICS* const img0 = LoadButtonImage(LAPTOPDIR "/videoconfbuttons.sti", 0, 1);
 			guiVideoConferenceButtonImage[0] = img0;
+			bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
 			{ UINT16 usPosY = AIM_MEMBER_BUY_CONTRACT_LENGTH_Y;
 				for (UINT8 i = 0; i < 3; ++i)
 				{
-					GUIButtonRef const btn = MakeButtonVideo(img0, VideoConfercingText[AIM_MEMBER_ONE_DAY + i], AIM_MEMBER_BUY_CONTRACT_LENGTH_X, usPosY, BtnContractLengthButtonCallback);
+					ST::string const& btnLabel = (isUB && i == AIM_CONTRACT_LENGTH_ONE_WEEK)
+						? CharacterInfo[AIM_MEMBER_CONTRACT]
+						: VideoConfercingText[AIM_MEMBER_ONE_DAY + i];
+					GUIButtonRef const btn = MakeButtonVideo(img0, btnLabel, AIM_MEMBER_BUY_CONTRACT_LENGTH_X, usPosY, BtnContractLengthButtonCallback);
 					giContractLengthButton[i] = btn;
 					btn->SpecifyTextJustification(GUI_BUTTON::TEXT_LEFT);
-					btn->SpecifyDisabledStyle(GUI_BUTTON::DISABLED_STYLE_NONE);
+					btn->SpecifyDisabledStyle(isUB ? GUI_BUTTON::DISABLED_STYLE_SHADED : GUI_BUTTON::DISABLED_STYLE_NONE);
 					btn->SetUserData(i);
+					if (isUB && i != AIM_CONTRACT_LENGTH_ONE_WEEK)
+					{
+						DisableButton(btn);
+					}
 					usPosY += AIM_MEMBER_BUY_EQUIPMENT_GAP;
 				}
 			}
@@ -2699,7 +2735,12 @@ static void EnableDisableCurrentVideoConferenceButtons(BOOLEAN const fEnable)
 
 	//HB: typo missing "!"
 	// Enable/disable buttons behind the acknowlegde button
-	for (INT8 i = 0; i != 3; ++i) EnableButton(giContractLengthButton[i], !fEnable);
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	for (INT8 i = 0; i != 3; ++i)
+	{
+		bool const enableThis = !fEnable && (!isUB || i == AIM_CONTRACT_LENGTH_ONE_WEEK);
+		EnableButton(giContractLengthButton[i], enableThis);
+	}
 	for (INT8 i = 0; i != 2; ++i) EnableButton(giBuyEquipmentButton[i],   !fEnable);
 	for (INT8 i = 0; i != 2; ++i) EnableButton(giAuthorizeButton[i],      !fEnable);
 }

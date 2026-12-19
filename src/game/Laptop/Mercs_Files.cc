@@ -6,11 +6,13 @@
 #include "ContentManager.h"
 #include "Cursors.h"
 #include "Directories.h"
+#include "Finances.h"
 #include "EDT.h"
 #include "English.h"
 #include "Facts.h"
 #include "Font.h"
 #include "Font_Control.h"
+#include "Game_Clock.h"
 #include "GameInstance.h"
 #include "GameRes.h"
 #include "HImage.h"
@@ -385,7 +387,9 @@ static void DisplayMercsStats(MERCPROFILESTRUCT const& p)
 	DrawTextToScreen(salary, MERC_STATS_SECOND_COL_X, y2, 0, MERC_NAME_FONT, MERC_STATIC_STATS_COLOR, FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
 	const UINT16 x = MERC_STATS_SECOND_COL_X + StringPixLength(salary, MERC_NAME_FONT) + 1;
-	ST::string sString = ST::format("{} {}", p.sSalary, MercInfo[MERC_FILES_PER_DAY]);
+	ST::string sString = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")
+		? SPrintMoney(p.uiWeeklySalary)
+		: ST::format("{} {}", p.sSalary, MercInfo[MERC_FILES_PER_DAY]);
 	DrawTextToScreen(sString, x, y2, 95, MERC_NAME_FONT, MERC_DYNAMIC_STATS_COLOR, FONT_MCOLOR_BLACK, RIGHT_JUSTIFIED);
 }
 
@@ -419,6 +423,14 @@ static BOOLEAN MercFilesHireMerc(UINT8 ubMercID)
 		return(FALSE);
 	}
 
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	INT32 const ubFee = isUB ? static_cast<INT32>(p.uiWeeklySalary) : 0;
+	if (isUB && LaptopSaveInfo.iCurrentBalance < ubFee)
+	{
+		DoLapTopMessageBox(MSG_BOX_LAPTOP_DEFAULT, AimPopUpText[AIM_MEMBER_NOT_ENOUGH_FUNDS], LAPTOP_SCREEN, MSG_BOX_FLAG_OK, NULL);
+		return FALSE;
+	}
+
 	HireMercStruct.ubProfileID = ubMercID;
 	HireMercStruct.bWhatKindOfMerc = MERC_TYPE__MERC;
 
@@ -427,7 +439,7 @@ static BOOLEAN MercFilesHireMerc(UINT8 ubMercID)
 
 	HireMercStruct.fCopyProfileItemsOver = TRUE;
 
-	HireMercStruct.iTotalContractLength = 1;
+	HireMercStruct.iTotalContractLength = isUB ? 999 : 1;
 
 	//Specify where the merc is to appear
 	HireMercStruct.sSector                   = g_merc_arrive_sector;
@@ -456,6 +468,10 @@ static BOOLEAN MercFilesHireMerc(UINT8 ubMercID)
 	else
 	{
 		//if we succesfully hired the merc
+		if (isUB && ubFee > 0)
+		{
+			AddTransactionToPlayersBook(HIRED_MERC, ubMercID, GetWorldTotalMin(), -ubFee);
+		}
 		return(TRUE);
 	}
 }

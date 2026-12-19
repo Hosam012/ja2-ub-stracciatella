@@ -29,6 +29,7 @@
 #include "EMail.h"
 #include "ScreenIDs.h"
 #include "ContentManager.h"
+#include "Directories.h"
 #include "GameInstance.h"
 #include "ShippingDestinationModel.h"
 #include "MercProfile.h"
@@ -993,6 +994,8 @@ UINT32 GetHourWhenContractDone( SOLDIERTYPE *pSoldier )
 
 static BOOLEAN ContractIsExpiring(SOLDIERTYPE* pSoldier)
 {
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")) return FALSE;
+
 	UINT32	uiCheckHour;
 
 	// First at least make sure same day....
@@ -1014,6 +1017,8 @@ static BOOLEAN ContractIsExpiring(SOLDIERTYPE* pSoldier)
 
 static BOOLEAN ContractIsGoingToExpireSoon(SOLDIERTYPE* pSoldier)
 {
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")) return FALSE;
+
 	// get hour contract is going to expire....
 	UINT32 uiCheckHour;
 
