@@ -34,6 +34,7 @@
 #include "Observable.h"
 
 #include "ContentManager.h"
+#include "Directories.h"
 #include "GameInstance.h"
 #include "content/ContentMercs.h"
 #include "WeaponModels.h"
@@ -236,6 +237,13 @@ void LoadMercProfiles()
 // more.
 static void DecideActiveTerrorists()
 {
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// JA2: Unfinished Business does not use the Arulco terrorist quest and reuses profile slots (e.g. Tex at SLAY).
+		gubNumTerrorists = 0;
+		return;
+	}
+
 	// Using this stochastic process(!), the chances for terrorists are:
 	// EASY:    3,  9%    4, 42%    5, 49%
 	// MEDIUM:  3, 25%    4, 50%    5, 25%
@@ -293,6 +301,8 @@ pick_sector:
 
 void MakeRemainingTerroristsTougher()
 {
+	if (gubNumTerrorists == 0) return;
+
 	UINT8 n_remaining_terrorists = 0;
 	FOR_EACH(TerroristInfo const, i, g_terrorist_infos)
 	{

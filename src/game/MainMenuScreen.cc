@@ -57,6 +57,7 @@ static GUIButtonRef iMenuButtons[NUM_MENU_ITEMS];
 namespace {
 cache_key_t const guiMainMenuBackGroundImage{ LOADSCREENSDIR "/mainmenubackground.sti" };
 cache_key_t const guiJa2LogoImage{ LOADSCREENSDIR "/ja2logo.sti" };
+constexpr char const* UB_MAIN_MENU_BACKGROUND = INTERFACEDIR "/mm24background.sti";
 }
 
 static INT8    gbHandledMainMenu = 0;
@@ -249,10 +250,13 @@ void InitMainMenu(void)
 static void ExitMainMenu(void)
 {
 	CreateDestroyMainMenuButtons(FALSE);
-	RemoveVObject(guiMainMenuBackGroundImage);
-	if (GCM->doesGameResExists(guiJa2LogoImage))
+	if (!GCM->doesGameResExists(UB_MAIN_MENU_BACKGROUND))
 	{
-		RemoveVObject(guiJa2LogoImage);
+		RemoveVObject(guiMainMenuBackGroundImage);
+		if (GCM->doesGameResExists(guiJa2LogoImage))
+		{
+			RemoveVObject(guiJa2LogoImage);
+		}
 	}
 	gMsgBox.uiExitScreen = MAINMENU_SCREEN;
 }
@@ -372,6 +376,11 @@ static void CreateDestroyMainMenuButtons(BOOLEAN fCreate)
 
 static void RenderMainMenu(void)
 {
+	if (GCM->doesGameResExists(UB_MAIN_MENU_BACKGROUND))
+	{
+		BltVideoSurfaceOnce(FRAME_BUFFER, UB_MAIN_MENU_BACKGROUND, STD_SCREEN_X, STD_SCREEN_Y);
+		return;
+	}
 	BltVideoObject(FRAME_BUFFER, guiMainMenuBackGroundImage, 0, STD_SCREEN_X,       STD_SCREEN_Y     );
 	if (GCM->doesGameResExists(guiJa2LogoImage))
 	{

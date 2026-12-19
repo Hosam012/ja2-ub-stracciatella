@@ -1,4 +1,7 @@
 #include "JA2_Splash.h"
+#include "ContentManager.h"
+#include "Directories.h"
+#include "GameInstance.h"
 #include "VSurface.h"
 #include "Timer_Control.h"
 #include "MainMenuScreen.h"
@@ -14,7 +17,11 @@ void InitJA2SplashScreen(void)
 {
 	InitializeJA2Clock();
 
-	if(isEnglishVersion() || isChineseVersion())
+	if (GCM->doesGameResExists(INTERFACEDIR "/mm24background.sti") && GCM->doesGameResExists(INTERFACEDIR "/splash.sti"))
+	{
+		BltVideoSurfaceOnceWithStretch(FRAME_BUFFER, INTERFACEDIR "/splash.sti");
+	}
+	else if (isEnglishVersion() || isChineseVersion())
 	{
 		ClearMainMenu();
 	}

@@ -98,27 +98,51 @@ void InitializeMines( void )
 	}
 
 	auto && minesData{ GCM->getMines() };
-	while (ubMineProductionIncreases > 0)
+	bool hasProducingMine = false;
+	bool hasDepletableMine = false;
+	for (size_t i = 0; i < gMineStatus.size(); ++i)
 	{
-		// pick a producing mine at random and increase its production
-		do
+		if (!gMineStatus[i].fEmpty)
 		{
-			ubMineIndex = ( UINT8 ) Random(minesData.size());
-		} while (gMineStatus[ubMineIndex].fEmpty);
+			hasProducingMine = true;
+			if (!minesData[i]->noDepletion)
+			{
+				hasDepletableMine = true;
+			}
+		}
+	}
 
-		// increase mine production by 20% of the base (minimum) rate
-		gMineStatus[ubMineIndex].uiMaxRemovalRate += (minesData[ubMineIndex]->minimumMineProduction / 5);
+	if (hasProducingMine)
+	{
+		while (ubMineProductionIncreases > 0)
+		{
+			// pick a producing mine at random and increase its production
+			do
+			{
+				ubMineIndex = ( UINT8 ) Random(minesData.size());
+			} while (gMineStatus[ubMineIndex].fEmpty);
 
-		ubMineProductionIncreases--;
+			// increase mine production by 20% of the base (minimum) rate
+			gMineStatus[ubMineIndex].uiMaxRemovalRate += (minesData[ubMineIndex]->minimumMineProduction / 5);
+
+			ubMineProductionIncreases--;
+		}
 	}
 
 
 	// choose which mine will run out of production.  This will never be the Alma mine or an empty mine (San Mona)...
-	do
+	if (hasDepletableMine)
 	{
-		ubDepletedMineIndex = ( UINT8 ) Random(minesData.size());
-		// Try next one if this mine can't run out for quest-related reasons (see Ian)
-	} while (gMineStatus[ubDepletedMineIndex].fEmpty || minesData[ubDepletedMineIndex]->noDepletion);
+		do
+		{
+			ubDepletedMineIndex = ( UINT8 ) Random(minesData.size());
+			// Try next one if this mine can't run out for quest-related reasons (see Ian)
+		} while (gMineStatus[ubDepletedMineIndex].fEmpty || minesData[ubDepletedMineIndex]->noDepletion);
+	}
+	else
+	{
+		ubDepletedMineIndex = 255;
+	}
 
 
 	for( ubMineIndex = 0; ubMineIndex < gMineStatus.size(); ubMineIndex++ )
