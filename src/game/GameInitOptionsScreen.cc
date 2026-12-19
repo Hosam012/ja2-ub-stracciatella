@@ -275,6 +275,14 @@ static void EnterGIOScreen()
 	giGIOCancelBtnImage = UseLoadedButtonImage(giGIODoneBtnImage, 1, 3);
 	guiGIOCancelButton  = MakeButton(giGIOCancelBtnImage, gzGIOScreenText[GIO_CANCEL_TEXT], GIO_CANCEL_X, BtnGIOCancelCallback);
 
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	if (isUB)
+	{
+		// JA2: Unfinished Business always uses all weapons (Tons of Guns) and Realistic mode
+		gGameOptions.fGunNut = TRUE;
+		gGameOptions.fSciFi  = FALSE;
+	}
+
 	{ // Check box to toggle difficulty settings
 		INT16 const x = GIO_DIF_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX;
 		INT16 const y = GIO_DIF_SETTINGS_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
@@ -282,6 +290,7 @@ static void EnterGIOScreen()
 		MakeCheckBoxes(guiDifficultySettingsToggles, lengthof(guiDifficultySettingsToggles), x, y, BtnDifficultyTogglesCallback, def);
 	}
 
+	if (!isUB)
 	{ // Check box to toggle game settings (realistic, sci fi)
 		INT16  const x   = GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX;
 		INT16  const y   = GIO_GAME_SETTINGS_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
@@ -290,12 +299,13 @@ static void EnterGIOScreen()
 	}
 
 	{ // JA2Gold: iron man buttons
-		INT16  const x   = GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TOGGLE_BOX;
-		INT16  const y   = GIO_IRON_MAN_SETTING_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
+		INT16  const x   = (isUB ? GIO_GAME_SETTINGS_X : GIO_IRON_MAN_SETTING_X) + GIO_OFFSET_TO_TOGGLE_BOX;
+		INT16  const y   = (isUB ? GIO_DIF_SETTINGS_Y  : GIO_IRON_MAN_SETTING_Y) - GIO_OFFSET_TO_TOGGLE_BOX_Y;
 		size_t const def = gGameOptions.ubGameSaveMode ? gGameOptions.ubGameSaveMode : GIO_CAN_SAVE;
 		MakeCheckBoxes(guiGameSaveToggles, lengthof(guiGameSaveToggles), x, y, BtnGameSaveTogglesCallback, def);
 	}
 
+	if (!isUB)
 	{ // Check box to toggle Gun options
 		INT16  const x   = GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX;
 		INT16  const y   = GIO_GUN_SETTINGS_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
@@ -345,10 +355,13 @@ static void ExitGIOScreen()
 	FOR_EACH(GUIButtonRef, i, guiDifficultySettingsToggles) RemoveButton(*i);
 
 	// Check box to toggle game settings (realistic, sci fi)
-	FOR_EACH(GUIButtonRef, i, guiGameStyleToggles) RemoveButton(*i);
+	if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		FOR_EACH(GUIButtonRef, i, guiGameStyleToggles) RemoveButton(*i);
 
-	// Check box to toggle gun options
-	FOR_EACH(GUIButtonRef, i, guiGunOptionToggles) RemoveButton(*i);
+		// Check box to toggle gun options
+		FOR_EACH(GUIButtonRef, i, guiGunOptionToggles) RemoveButton(*i);
+	}
 
 #if 0 // JA2Gold: no more timed turns setting
 	// Remove the timed turns toggle.
@@ -452,26 +465,27 @@ static void RenderGIOScreen(void)
 
 
 
-	//Display the Game Settings Title Text
-	DisplayWrappedString(GIO_GAME_SETTINGS_X, GIO_GAME_SETTINGS_Y - GIO_GAP_BN_SETTINGS, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GAME_STYLE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	if (!isUB)
+	{
+		//Display the Game Settings Title Text
+		DisplayWrappedString(GIO_GAME_SETTINGS_X, GIO_GAME_SETTINGS_Y - GIO_GAP_BN_SETTINGS, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GAME_STYLE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
-	usPosY = GIO_GAME_SETTINGS_Y+2;
-	DisplayWrappedString(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_REALISTIC_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+		usPosY = GIO_GAME_SETTINGS_Y+2;
+		DisplayWrappedString(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_REALISTIC_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
-	usPosY += GIO_GAP_BN_SETTINGS;
-	DisplayWrappedString(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_SCI_FI_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+		usPosY += GIO_GAP_BN_SETTINGS;
+		DisplayWrappedString(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GAME_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_SCI_FI_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
+		//Display the Gun Settings Title Text
+		DisplayWrappedString(GIO_GUN_SETTINGS_X, GIO_GUN_SETTINGS_Y - GIO_GAP_BN_SETTINGS, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GUN_OPTIONS_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
+		usPosY = GIO_GUN_SETTINGS_Y+2;
+		DisplayWrappedString(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_REDUCED_GUNS_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 
-	//Display the Gun Settings Title Text
-	DisplayWrappedString(GIO_GUN_SETTINGS_X, GIO_GUN_SETTINGS_Y - GIO_GAP_BN_SETTINGS, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GUN_OPTIONS_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-
-	usPosY = GIO_GUN_SETTINGS_Y+2;
-	DisplayWrappedString(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_REDUCED_GUNS_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-
-	usPosY += GIO_GAP_BN_SETTINGS;
-	DisplayWrappedString(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GUN_NUT_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-
+		usPosY += GIO_GAP_BN_SETTINGS;
+		DisplayWrappedString(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_GUN_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GUN_NUT_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	}
 
 #if 0 // JA2Gold: no more timed turns setting
 	//Display the Timed turns Settings Title Text
@@ -485,18 +499,20 @@ static void RenderGIOScreen(void)
 #endif
 
 // JA2Gold: Display the iron man Settings Title Text
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X, GIO_IRON_MAN_SETTING_Y - GIO_GAP_BN_SETTINGS, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GAME_SAVE_STYLE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-	usPosY = GIO_IRON_MAN_SETTING_Y+2;
+	INT16 const saveX = isUB ? GIO_GAME_SETTINGS_X : GIO_IRON_MAN_SETTING_X;
+	INT16 const saveY = isUB ? GIO_DIF_SETTINGS_Y  : GIO_IRON_MAN_SETTING_Y;
+	DisplayWrappedString(saveX, saveY - GIO_GAP_BN_SETTINGS, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_GAME_SAVE_STYLE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	usPosY = saveY + 2;
 
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_SAVE_ANYWHERE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	DisplayWrappedString(saveX + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_SAVE_ANYWHERE_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 	usPosY += GIO_GAP_BN_SETTINGS;
 
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_IRON_MAN_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TEXT, usPosY+20, 220, 2, FONT12ARIAL, GIO_TOGGLE_TEXT_COLOR, zNewTacticalMessages[TCTL_MSG__CANNOT_SAVE_DURING_COMBAT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	DisplayWrappedString(saveX + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_IRON_MAN_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	DisplayWrappedString(saveX + GIO_OFFSET_TO_TEXT, usPosY+20, 220, 2, FONT12ARIAL, GIO_TOGGLE_TEXT_COLOR, zNewTacticalMessages[TCTL_MSG__CANNOT_SAVE_DURING_COMBAT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 	usPosY += GIO_GAP_BN_SETTINGS;
 
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_DEAD_IS_DEAD_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
-	DisplayWrappedString(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TEXT, usPosY+20, 220, 2, FONT12ARIAL, GIO_TOGGLE_TEXT_COLOR, zNewTacticalMessages[TCTL_MSG__CANNOT_LOAD_PREVIOUS_SAVE], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	DisplayWrappedString(saveX + GIO_OFFSET_TO_TEXT, usPosY, GIO_DIF_SETTINGS_WIDTH, 2, GIO_TOGGLE_TEXT_FONT, GIO_TOGGLE_TEXT_COLOR, gzGIOScreenText[GIO_DEAD_IS_DEAD_TEXT], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
+	DisplayWrappedString(saveX + GIO_OFFSET_TO_TEXT, usPosY+20, 220, 2, FONT12ARIAL, GIO_TOGGLE_TEXT_COLOR, zNewTacticalMessages[TCTL_MSG__CANNOT_LOAD_PREVIOUS_SAVE], FONT_MCOLOR_BLACK, LEFT_JUSTIFIED);
 }
 
 
@@ -683,20 +699,24 @@ static void RestoreGIOButtonBackGrounds(void)
 		usPosY += GIO_GAP_BN_SETTINGS;
 	}
 
-	// Check box to toggle Game settings ( realistic, sci fi )
-	usPosY = GIO_GAME_SETTINGS_Y-GIO_OFFSET_TO_TOGGLE_BOX_Y;
-	for (cnt = 0; cnt < NUM_GAME_STYLES; cnt++)
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
+	if (!isUB)
 	{
-		RestoreExternBackgroundRect(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
-		usPosY += GIO_GAP_BN_SETTINGS;
-	}
+		// Check box to toggle Game settings ( realistic, sci fi )
+		usPosY = GIO_GAME_SETTINGS_Y-GIO_OFFSET_TO_TOGGLE_BOX_Y;
+		for (cnt = 0; cnt < NUM_GAME_STYLES; cnt++)
+		{
+			RestoreExternBackgroundRect(GIO_GAME_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
+			usPosY += GIO_GAP_BN_SETTINGS;
+		}
 
-	// Check box to toggle Gun options
-	usPosY = GIO_GUN_SETTINGS_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
-	for (cnt = 0; cnt < NUM_GUN_OPTIONS; cnt++)
-	{
-		RestoreExternBackgroundRect(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
-		usPosY += GIO_GAP_BN_SETTINGS;
+		// Check box to toggle Gun options
+		usPosY = GIO_GUN_SETTINGS_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
+		for (cnt = 0; cnt < NUM_GUN_OPTIONS; cnt++)
+		{
+			RestoreExternBackgroundRect(GIO_GUN_SETTINGS_X + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
+			usPosY += GIO_GAP_BN_SETTINGS;
+		}
 	}
 
 #if 0 // JA2Gold: no more timed turns setting
@@ -710,10 +730,11 @@ static void RestoreGIOButtonBackGrounds(void)
 #endif
 
 	// Check box to toggle iron man options
-	usPosY = GIO_IRON_MAN_SETTING_Y - GIO_OFFSET_TO_TOGGLE_BOX_Y;
+	INT16 const saveX = isUB ? GIO_GAME_SETTINGS_X : GIO_IRON_MAN_SETTING_X;
+	usPosY = (isUB ? GIO_DIF_SETTINGS_Y : GIO_IRON_MAN_SETTING_Y) - GIO_OFFSET_TO_TOGGLE_BOX_Y;
 	for (cnt = 0; cnt < NUM_SAVE_OPTIONS; cnt++)
 	{
-		RestoreExternBackgroundRect(GIO_IRON_MAN_SETTING_X + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
+		RestoreExternBackgroundRect(saveX + GIO_OFFSET_TO_TOGGLE_BOX, usPosY, 34, 29);
 		usPosY += GIO_GAP_BN_SETTINGS;
 	}
 }
@@ -722,8 +743,16 @@ static void RestoreGIOButtonBackGrounds(void)
 static void DoneFadeOutForExitGameInitOptionScreen(void)
 {
 	// loop through and get the status of all the buttons
-	gGameOptions.fGunNut = GetCurrentGunButtonSetting();
-	gGameOptions.fSciFi = GetCurrentGameStyleButtonSetting();
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		gGameOptions.fGunNut = TRUE;
+		gGameOptions.fSciFi  = FALSE;
+	}
+	else
+	{
+		gGameOptions.fGunNut = GetCurrentGunButtonSetting();
+		gGameOptions.fSciFi  = GetCurrentGameStyleButtonSetting();
+	}
 	gGameOptions.ubDifficultyLevel = GetCurrentDifficultyButtonSetting() + 1;
 #if 0 // JA2Gold: no more timed turns setting
 	gGameOptions.fTurnTimeLimit = GetCurrentTimedTurnsButtonSetting();

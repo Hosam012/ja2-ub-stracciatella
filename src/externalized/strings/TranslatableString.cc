@@ -9,6 +9,18 @@
 #include <vector>
 
 namespace TranslatableString {
+	static bool HasArabicFontInVfs(Vfs* vfs) {
+		try {
+			std::unique_ptr<SGPFile> f{ SGPFile::openInVfs(vfs, "fonts/font12arial.sti") };
+			uint8_t header[32];
+			f->read(header, sizeof(header));
+			uint16_t const numSubImages = static_cast<uint16_t>(header[28]) | (static_cast<uint16_t>(header[29]) << 8);
+			return numSubImages >= 233;
+		} catch (...) {
+			return false;
+		}
+	}
+
 	const std::vector<ST::string>& FileLoader::getJsonTranslations(const ST::string& prefix) {
 		auto found = m_loadedJson.find(prefix);
 		if (found != m_loadedJson.end()) {
@@ -16,6 +28,14 @@ namespace TranslatableString {
 		}
 
 		ST::string fullName = ST::format("{}{}.json", prefix, L10n::GetSuffix(m_version, true));
+		if (HasArabicFontInVfs(m_vfs)) {
+			ST::string const arName = ST::format("{}-ar.json", prefix);
+			try {
+				std::unique_ptr<SGPFile> probe{ SGPFile::openInVfs(m_vfs, arName) };
+				fullName = arName;
+			} catch (...) {
+			}
+		}
 		auto values = JsonValue::readFromFileWithSchema(m_vfs, m_schemaManager, fullName).toVec();
 
 		std::vector<ST::string> strings;

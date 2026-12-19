@@ -21,6 +21,7 @@
 #include "BobbyRMailOrder.h"
 #include "ShippingDestinationModel.h"
 #include "ContentManager.h"
+#include "Directories.h"
 #include "GameInstance.h"
 #include "policy/GamePolicy.h"
 #include "strategic/NpcPlacementModel.h"
@@ -706,6 +707,13 @@ void HandleEarlyMorningEvents( void )
 		p.bThreatenDefaultResponseUsedRecently = FALSE;
 		p.ubMiscFlags2 &= (~PROFILE_MISC_FLAG2_BANDAGED_TODAY);
 	}
+
+	// JA2: Unfinished Business does not run Arulco NPC movements/hospital events
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		return;
+	}
+
 	// reset Father Walker's drunkenness level!
 	gMercProfiles[ FATHER ].bNPCData = (INT8) Random( 4 );
 	// set Walker's location
@@ -759,8 +767,11 @@ void HandleEarlyMorningEvents( void )
 				// ok, Devin's sector not loaded, so time to move!
 				// might be same sector as before, if so, oh well!
 				auto placement = GCM->getNpcPlacement(DEVIN);
-				UINT8 sector   = placement->pickPlacementSector();
-				gMercProfiles[DEVIN].sSector = SGPSector(sector);
+				if (placement)
+				{
+					UINT8 sector   = placement->pickPlacementSector();
+					gMercProfiles[DEVIN].sSector = SGPSector(sector);
+				}
 			}
 		}
 	}
@@ -777,9 +788,12 @@ void HandleEarlyMorningEvents( void )
 		// ok, HAMOUS's sector not loaded, so time to move!
 		// might be same sector as before, if so, oh well!
 		auto placement = GCM->getNpcPlacement(HAMOUS);
-		UINT8 sector   = placement->pickPlacementSector();
-		gMercProfiles[HAMOUS].sSector = SGPSector(sector);
-		gMercProfiles[PROF_ICECREAM].sSector = SGPSector(sector);
+		if (placement)
+		{
+			UINT8 sector   = placement->pickPlacementSector();
+			gMercProfiles[HAMOUS].sSector = SGPSector(sector);
+			gMercProfiles[PROF_ICECREAM].sSector = SGPSector(sector);
+		}
 	}
 
 	// Does Rat take off?
@@ -836,8 +850,11 @@ void HandleEarlyMorningEvents( void )
 		if (gWorldSector != gMercProfiles[CARMEN].sSector)
 		{
 			auto placement = GCM->getNpcPlacement(CARMEN);
-			UINT8 sector   = placement->pickPlacementSector();
-			gMercProfiles[CARMEN].sSector = SGPSector(sector);
+			if (placement)
+			{
+				UINT8 sector   = placement->pickPlacementSector();
+				gMercProfiles[CARMEN].sSector = SGPSector(sector);
+			}
 
 			// he should have $5000... unless the player forgot to meet him
 			if (gMercProfiles[ CARMEN ].uiMoney < 5000)

@@ -17,6 +17,8 @@ const UB_FILE_ALIASES: &[(&str, &str)] = &[
     ("binarydata/itemdesc.edt", "binarydata/itmdsc25.edt"),
     ("binarydata/aimpol.edt", "binarydata/aimpol25.edt"),
     ("binarydata/quests.edt", "binarydata/quests25.edt"),
+    ("binarydata/ris.edt", "binarydata/ris25.edt"),
+    ("binarydata/imptext.edt", "binarydata/imptxt25.edt"),
 ];
 
 /// A VFS layer that redirects specific vanilla JA2 resource paths to their

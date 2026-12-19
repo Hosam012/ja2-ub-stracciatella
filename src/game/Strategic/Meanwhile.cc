@@ -471,12 +471,15 @@ static void ProcessImplicationsOfMeanwhile()
 				StartQuest(QUEST_FIND_SCIENTIST, SGPSector(-1, -1));
 				// place Madlab and robot!
 				auto placement = GCM->getNpcPlacement(MADLAB);
-				for (UINT8 s : placement->sectorIds)
+				if (placement)
 				{
-					// the sector was already determined at game init, find it...
-					if (SectorInfo[s].uiFlags & SF_USE_ALTERNATE_MAP)
+					for (UINT8 s : placement->sectorIds)
 					{
-						sSector = SGPSector(s);
+						// the sector was already determined at game init, find it...
+						if (SectorInfo[s].uiFlags & SF_USE_ALTERNATE_MAP)
+						{
+							sSector = SGPSector(s);
+						}
 					}
 				}
 

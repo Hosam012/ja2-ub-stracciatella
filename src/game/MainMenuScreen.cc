@@ -392,7 +392,7 @@ void RenderGameVersion() {
 	SetFontAttributes(FONT10ARIAL, FONT_MCOLOR_WHITE);
 	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
 	{
-		MPrint(g_ui.m_versionPosition.iX, g_ui.m_versionPosition.iY, ST::format("{} [Unfinished Business]", g_version_label));
+		MPrint(g_ui.m_versionPosition.iX, g_ui.m_versionPosition.iY - 12, ST::format("JA2:UB {}", g_version_label));
 	}
 	else
 	{

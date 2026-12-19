@@ -724,11 +724,18 @@ static void HandleSpecialFiles(void)
 	fOnLastFilesPageFlag = !i;
 
 	// place pictures
+	bool const hasTraconaMap = GCM->doesGameResExists(LAPTOPDIR "/traconamap.sti");
 	switch (giFilesPage)
 	{
-		case 0: BltVideoObjectOnce(FRAME_BUFFER, LAPTOPDIR "/arucofilesmap.sti", 0, STD_SCREEN_X + 300, STD_SCREEN_Y + 270); break; // Picture of country
-		case 4: BltVideoObjectOnce(FRAME_BUFFER, LAPTOPDIR "/enrico_y.sti",      0, STD_SCREEN_X + 260, STD_SCREEN_Y + 225); break; // Kid pic
-		case 5: BltVideoObjectOnce(FRAME_BUFFER, LAPTOPDIR "/enrico_w.sti",      0, STD_SCREEN_X + 260, STD_SCREEN_Y +  85); break; // Wedding pic
+		case 0:
+			BltVideoObjectOnce(FRAME_BUFFER, hasTraconaMap ? LAPTOPDIR "/traconamap.sti" : LAPTOPDIR "/arucofilesmap.sti", 0, STD_SCREEN_X + 300, STD_SCREEN_Y + 270);
+			break; // Picture of country
+		case 4:
+			if (!hasTraconaMap) BltVideoObjectOnce(FRAME_BUFFER, LAPTOPDIR "/enrico_y.sti", 0, STD_SCREEN_X + 260, STD_SCREEN_Y + 225);
+			break; // Kid pic
+		case 5:
+			if (!hasTraconaMap) BltVideoObjectOnce(FRAME_BUFFER, LAPTOPDIR "/enrico_w.sti", 0, STD_SCREEN_X + 260, STD_SCREEN_Y +  85);
+			break; // Wedding pic
 	}
 }
 

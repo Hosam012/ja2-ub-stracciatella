@@ -152,7 +152,7 @@ void InitProfileFromContent(ProfileID const i)
 	if (p.VEST.empty())  p.VEST  = "WHITEVEST";
 	if (p.PANTS.empty()) p.PANTS = "BLACKPANTS";
 
-	if (!gGameOptions.fGunNut)
+	if (!gGameOptions.fGunNut && !GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
 	{
 		// CJC: replace guns in profile if they aren't available
 		FOR_EACH(UINT16, k, p.inv)

@@ -8,7 +8,7 @@
         "militiaMapBaseSector": "H7",
         "townPoint": {
             "x": 65,
-            "y": 80
+            "y": 72
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -22,8 +22,8 @@
         ],
         "militiaMapBaseSector": "I10",
         "townPoint": {
-            "x": 100,
-            "y": 90
+            "x": 98,
+            "y": 93
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -35,8 +35,8 @@
         ],
         "militiaMapBaseSector": "I12",
         "townPoint": {
-            "x": 115,
-            "y": 90
+            "x": 116,
+            "y": 84
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -48,8 +48,8 @@
         ],
         "militiaMapBaseSector": "I13",
         "townPoint": {
-            "x": 125,
-            "y": 90
+            "x": 138,
+            "y": 85
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -61,8 +61,8 @@
         ],
         "militiaMapBaseSector": "J13",
         "townPoint": {
-            "x": 125,
-            "y": 100
+            "x": 136,
+            "y": 101
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -74,8 +74,8 @@
         ],
         "militiaMapBaseSector": "K15",
         "townPoint": {
-            "x": 145,
-            "y": 110
+            "x": 144,
+            "y": 117
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -88,8 +88,8 @@
         ],
         "militiaMapBaseSector": "H10",
         "townPoint": {
-            "x": 100,
-            "y": 80
+            "x": 105,
+            "y": 72
         },
         "isMilitiaTrainingAllowed": false
     },
@@ -101,8 +101,8 @@
         ],
         "militiaMapBaseSector": "K16",
         "townPoint": {
-            "x": 155,
-            "y": 110
+            "x": 154,
+            "y": 103
         },
         "isMilitiaTrainingAllowed": false
     },

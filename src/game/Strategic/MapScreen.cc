@@ -831,11 +831,11 @@ static void DrawCharacterInfo(SOLDIERTYPE const& s)
 	DrawCharStats(s);
 
 	// Remaining contract length
+	bool const isUB = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat");
 	ST::string contract = gpStrategicString[STR_PB_NOTAPPLICABLE_ABBREVIATION];
-	if (s.bLife > 0)
+	if (s.bLife > 0 && !isUB)
 	{
-		if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") &&
-			(s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY))
+		if (s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC || s.ubProfile == SLAY)
 		{
 			// Amount of time left on contract
 			INT32 time_remaining = s.iEndofContractTime - GetWorldTotalMin();
@@ -877,7 +877,11 @@ static void DrawCharacterInfo(SOLDIERTYPE const& s)
 
 	// Salary
 	INT32 daily_cost;
-	if (s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC)
+	if (isUB)
+	{
+		daily_cost = static_cast<INT32>(p.uiWeeklySalary);
+	}
+	else if (s.ubWhatKindOfMercAmI == MERC_TYPE__AIM_MERC)
 	{ // Daily rate
 		switch (s.bTypeOfLastContract)
 		{

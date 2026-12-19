@@ -1616,7 +1616,8 @@ const std::vector<const StrategicMapSecretModel*>& DefaultContentManager::getMap
 
 const NpcPlacementModel* DefaultContentManager::getNpcPlacement(uint8_t profileId) const
 {
-	return m_npcPlacements.at(profileId);
+	auto it = m_npcPlacements.find(profileId);
+	return it != m_npcPlacements.end() ? it->second : nullptr;
 }
 
 const std::map<uint8_t, const NpcPlacementModel*>& DefaultContentManager::listNpcPlacements() const

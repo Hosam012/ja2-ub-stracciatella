@@ -5,6 +5,7 @@
 #include "Boxing.h"
 #include "Campaign.h"
 #include "ContentManager.h"
+#include "Directories.h"
 #include "FactParamsModel.h"
 #include "Game_Clock.h"
 #include "GameInstance.h"
@@ -1188,6 +1189,18 @@ void CheckForQuests( UINT32 uiDay )
 	BOOLEAN_S handled = false;
 	OnCheckQuests(uiDay, &handled);
 	if (handled) return;
+
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// JA2: Unfinished Business primary mission: Find and destroy the missile facility in Tracona
+		if (gubQuest[QUEST_UB_DESTROY_MISSILES] == QUESTNOTSTARTED)
+		{
+			AddHistoryToPlayersLog(HISTORY_ACCEPTED_ASSIGNMENT_FROM_ENRICO, 0, GetWorldTotalMin(), SGPSector(-1, -1));
+			StartQuest(QUEST_UB_DESTROY_MISSILES, SGPSector(15, MAP_ROW_K));
+			SLOGD("Started UB DESTROY MISSILES quest");
+		}
+		return;
+	}
 
 	// -------------------------------------------------------------------------------
 	// QUEST 0 : DELIVER LETTER

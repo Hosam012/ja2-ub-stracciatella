@@ -557,14 +557,17 @@ void DrawMap(void)
 
 		ShowSAMSitesOnStrategicMap();
 
-		// draw mine icons and descriptive text
-		auto && mines{ GCM->getMines() };
-		for (UINT32 i = 0; i < mines.size(); ++i)
+		// draw mine icons and descriptive text (not used in UB Tracona)
+		if (!GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
 		{
-			SGPSector sMap(mines[i]->entranceSector);
-			BlitMineIcon(sMap);
-			// show mine name/production text
-			if (fShowMineFlag) BlitMineText(i, sMap);
+			auto && mines{ GCM->getMines() };
+			for (UINT32 i = 0; i < mines.size(); ++i)
+			{
+				SGPSector sMap(mines[i]->entranceSector);
+				BlitMineIcon(sMap);
+				// show mine name/production text
+				if (fShowMineFlag) BlitMineText(i, sMap);
+			}
 		}
 
 		// draw towns names & loyalty ratings, and grey town limit borders
@@ -585,7 +588,7 @@ void DrawMap(void)
 
 	/* show mine outlines even when viewing underground sublevels - they indicate
 		* where the mine entrances are */
-	if (fShowMineFlag) BlitMineGridMarkers();
+	if (fShowMineFlag && !GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")) BlitMineGridMarkers();
 
 	if (fShowTeamFlag)
 	{
@@ -2669,8 +2672,8 @@ static void DropAPersonInASector(UINT8 const type, UINT8 const sector)
 
 void LoadMapScreenInterfaceMapGraphics()
 {
-	char const* const mapFile = GCM->doesGameResExists(INTERFACEDIR "/1b_map.pcx")
-		? INTERFACEDIR "/1b_map.pcx"
+	char const* const mapFile = GCM->doesGameResExists(INTERFACEDIR "/2b_map.pcx")
+		? INTERFACEDIR "/2b_map.pcx"
 		: INTERFACEDIR "/b_map.pcx";
 	guiBIGMAP                      = AddVideoSurfaceFromFile(mapFile);
 
