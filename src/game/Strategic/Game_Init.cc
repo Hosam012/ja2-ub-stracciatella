@@ -53,6 +53,7 @@
 #include "Soldier_Profile_Type.h"
 #include "SoundMan.h"
 #include "Squads.h"
+#include "Strategic.h"
 #include "Strategic_AI.h"
 #include "Strategic_Mines.h"
 #include "Strategic_Movement.h"
