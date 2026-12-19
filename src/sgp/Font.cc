@@ -1,4 +1,6 @@
 #include <stdarg.h>
+#include <algorithm>
+#include <vector>
 #include "HImage.h"
 #include "Types.h"
 #include "Font.h"
@@ -150,8 +152,167 @@ UINT16 GetFontHeight(SGPFont const font)
 }
 
 
+static constexpr GlyphIdx ARABIC_SLOT_BASE = 93;
+static constexpr GlyphIdx INVALID_GLYPH    = 0xFFFF;
+
+static bool IsArabicBidiChar(char32_t c)
+{
+	if (c >= 0xFE80 && c <= 0xFEFC) return true;
+	if (c >= 0x0660 && c <= 0x0669) return true;
+	return c == 0xFDF2 || c == 0x061F || c == 0x060C || c == 0x061B || c == 0x0640;
+}
+
+static GlyphIdx MapArabicGlyph(char32_t c)
+{
+	if (c >= 0xFE80 && c <= 0xFEFC)
+	{
+		return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + (c - 0xFE80));
+	}
+	if (c >= 0x0660 && c <= 0x0669)
+	{
+		return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 129 + (c - 0x0660));
+	}
+	switch (c)
+	{
+		case 0xFDF2: return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 125);
+		case 0x061F: return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 126);
+		case 0x060C: return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 127);
+		case 0x061B: return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 128);
+		case 0x0640: return static_cast<GlyphIdx>(ARABIC_SLOT_BASE + 139);
+		default:     return INVALID_GLYPH;
+	}
+}
+
+static bool IsBidiDigit(char32_t c)
+{
+	return (c >= U'0' && c <= U'9') || (c >= 0x0660 && c <= 0x0669);
+}
+
+static bool IsLtrStrong(char32_t c)
+{
+	return (c >= U'A' && c <= U'Z') || (c >= U'a' && c <= U'z') || IsBidiDigit(c);
+}
+
+static bool IsLtrBridge(char32_t c)
+{
+	switch (c)
+	{
+		case U' ': case U'.': case U',': case U':': case U'/':
+		case U'-': case U'+': case U'_': case U'\'': case U'&':
+		case U'%': case U'$': case U'#': case U'@': case U'*':
+			return true;
+		default:
+			return false;
+	}
+}
+
+std::vector<char32_t> ApplyArabicBidiForLine(const char32_t* data, size_t n)
+{
+	std::vector<char32_t> buf(data, data + n);
+	if (n <= 1) return buf;
+
+	bool hasArabic = false;
+	for (char32_t c : buf)
+	{
+		if (IsArabicBidiChar(c))
+		{
+			hasArabic = true;
+			break;
+		}
+	}
+	if (!hasArabic) return buf;
+
+	// Pass 2: mirror paired brackets (skipping JA2 color-escape pairs)
+	for (size_t i = 0; i < n; ++i)
+	{
+		if (buf[i] == 0x00B4)
+		{
+			++i;
+			continue;
+		}
+		switch (buf[i])
+		{
+			case U'(': buf[i] = U')'; break;
+			case U')': buf[i] = U'('; break;
+			case U'[': buf[i] = U']'; break;
+			case U']': buf[i] = U'['; break;
+			case U'{': buf[i] = U'}'; break;
+			case U'}': buf[i] = U'{'; break;
+			case U'<': buf[i] = U'>'; break;
+			case U'>': buf[i] = U'<'; break;
+			default: break;
+		}
+	}
+
+	// Pass 3: full reverse
+	std::reverse(buf.begin(), buf.end());
+
+	// Pass 4: scan and re-reverse embedded LTR runs (Latin/digits/acronyms/numbers)
+	size_t i = 0;
+	while (i < n)
+	{
+		bool startLtr = IsLtrStrong(buf[i]);
+		if (!startLtr && buf[i] == U'%' && i + 1 < n && IsBidiDigit(buf[i + 1]))
+		{
+			startLtr = true;
+		}
+		else if (!startLtr && buf[i] == U'.' && i + 2 < n && buf[i + 2] == U'.' && IsLtrStrong(buf[i + 1]))
+		{
+			startLtr = true;
+		}
+
+		if (!startLtr)
+		{
+			++i;
+			continue;
+		}
+
+		size_t end = i;
+		size_t j = i;
+		while (j < n)
+		{
+			if (IsLtrStrong(buf[j]))
+			{
+				end = j;
+				++j;
+			}
+			else if (IsLtrBridge(buf[j]))
+			{
+				++j;
+			}
+			else
+			{
+				break;
+			}
+		}
+
+		if (end + 1 < n && IsBidiDigit(buf[end]))
+		{
+			char32_t const sym = buf[end + 1];
+			if (sym == U'$' || sym == U'+' || sym == U'-' || sym == U'.')
+			{
+				if (end + 2 >= n || !(buf[end + 2] >= 0xFE80 && buf[end + 2] <= 0xFEFC))
+				{
+					++end;
+				}
+			}
+		}
+
+		std::reverse(buf.begin() + i, buf.begin() + end + 1);
+		i = end + 1;
+	}
+
+	return buf;
+}
+
+
 bool IsPrintableChar(char32_t c)
 {
+	if (FontDefault && FontDefault->SubregionCount() >= ARABIC_SLOT_BASE + 140)
+	{
+		GlyphIdx const ar = MapArabicGlyph(c);
+		if (ar != INVALID_GLYPH && ar < FontDefault->SubregionCount()) return true;
+	}
 	auto translationTable = GCM->getTranslationTable();
 	auto result = translationTable->find(c);
 	return result != translationTable->end();
@@ -160,8 +321,14 @@ bool IsPrintableChar(char32_t c)
 
 /* Given a unicode codepoint, this function returns the index of the glyph. If no glyph
  * exists for the requested codepoint, the glyph index of '?' is returned. */
-static GlyphIdx GetGlyphIndex(char32_t c)
+static GlyphIdx GetGlyphIndex(char32_t c, SGPFont font = nullptr)
 {
+	SGPFont const activeFont = font ? font : FontDefault;
+	GlyphIdx const ar = MapArabicGlyph(c);
+	if (ar != INVALID_GLYPH && activeFont && ar < activeFont->SubregionCount())
+	{
+		return ar;
+	}
 	auto translationTable = GCM->getTranslationTable();
 	auto result = translationTable->find(c);
 	if (result != translationTable->end()) {
@@ -175,7 +342,7 @@ static GlyphIdx GetGlyphIndex(char32_t c)
 
 UINT32 GetCharWidth(SGPFont SGPFont, char32_t c)
 {
-	return GetWidth(SGPFont, GetGlyphIndex(c));
+	return GetWidth(SGPFont, GetGlyphIndex(c, SGPFont));
 }
 
 
@@ -235,13 +402,14 @@ void FindFontCenterCoordinates(INT16 sLeft, INT16 sTop, INT16 sWidth, INT16 sHei
 
 void GPrint(INT32 x, INT32 y, const ST::utf32_buffer& codepoints)
 {
+	auto const visual = ApplyArabicBidiForLine(codepoints.c_str(), codepoints.size());
 	SGPVSurface::Lock l(FontDestBuffer);
 	UINT16* const buf   = l.Buffer<UINT16>();
 	UINT32  const pitch = l.Pitch();
 	SGPFont const font  = FontDefault;
-	for (char32_t c : codepoints)
+	for (char32_t c : visual)
 	{
-		GlyphIdx const glyph = GetGlyphIndex(c);
+		GlyphIdx const glyph = GetGlyphIndex(c, font);
 		Blt8BPPDataTo16BPPBufferTransparentClip(buf, pitch, font, x, y, glyph, &FontDestRegion);
 		x += GetWidth(font, glyph);
 	}
@@ -250,8 +418,8 @@ void GPrint(INT32 x, INT32 y, const ST::utf32_buffer& codepoints)
 
 UINT32 MPrintChar(INT32 x, INT32 y, char32_t c)
 {
-	GlyphIdx const glyph = GetGlyphIndex(c);
 	SGPFont  const font  = FontDefault;
+	GlyphIdx const glyph = GetGlyphIndex(c, font);
 	{ SGPVSurface::Lock l(FontDestBuffer);
 		Blt8BPPDataTo16BPPBufferMonoShadowClip(l.Buffer<UINT16>(), l.Pitch(), font, x, y, glyph, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16);
 	}
@@ -261,10 +429,11 @@ UINT32 MPrintChar(INT32 x, INT32 y, char32_t c)
 
 void MPrintBuffer(UINT16* pDestBuf, UINT32 uiDestPitchBYTES, INT32 x, INT32 y, const ST::utf32_buffer& codepoints)
 {
+	auto const visual = ApplyArabicBidiForLine(codepoints.c_str(), codepoints.size());
 	SGPFont const font = FontDefault;
-	for (char32_t c : codepoints)
+	for (char32_t c : visual)
 	{
-		GlyphIdx const glyph = GetGlyphIndex(c);
+		GlyphIdx const glyph = GetGlyphIndex(c, font);
 		Blt8BPPDataTo16BPPBufferMonoShadowClip(pDestBuf, uiDestPitchBYTES, font, x, y, glyph, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16);
 		x += GetWidth(font, glyph);
 	}

@@ -10,6 +10,7 @@
 #include "ContentMusic.h"
 #include "Creature_Spreading.h"
 #include "Dialogue_Control.h"
+#include "Directories.h"
 #include "EMail.h"
 #include "Finances.h"
 #include "Game_Clock.h"
@@ -113,6 +114,16 @@ static void InitNPCs()
 
 	// set up Devin so he will be placed ASAP
 	gMercProfiles[ DEVIN ].bNPCData = 3;
+
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		// JA2: Unfinished Business — place helicopter pilot Jerry Melo (profile 76) at the H7 crash site
+		MERCPROFILESTRUCT& jerry = GetProfile(76);
+		jerry.sSector = SGPSector(7, 8, 0);
+		jerry.fUseProfileInsertionInfo = TRUE;
+		jerry.ubStrategicInsertionCode = INSERTION_CODE_GRIDNO;
+		jerry.usStrategicInsertionData = 15746;
+	}
 }
 
 void InitBloodCatSectors()

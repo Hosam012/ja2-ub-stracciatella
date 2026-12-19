@@ -2669,7 +2669,10 @@ static void DropAPersonInASector(UINT8 const type, UINT8 const sector)
 
 void LoadMapScreenInterfaceMapGraphics()
 {
-	guiBIGMAP                      = AddVideoSurfaceFromFile(INTERFACEDIR "/b_map.pcx");
+	char const* const mapFile = GCM->doesGameResExists(INTERFACEDIR "/1b_map.pcx")
+		? INTERFACEDIR "/1b_map.pcx"
+		: INTERFACEDIR "/b_map.pcx";
+	guiBIGMAP                      = AddVideoSurfaceFromFile(mapFile);
 
 	for (auto s : GCM->getMapSecrets())
 	{

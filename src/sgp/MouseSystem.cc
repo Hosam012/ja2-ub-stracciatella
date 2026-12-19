@@ -849,45 +849,54 @@ static void DisplayHelpTokenizedString(const ST::utf32_buffer& codepoints, INT16
 	INT32   const h           = GetFontHeight(normal_font) + 1;
 	INT32         x           = sx;
 	INT32         y           = sy;
-	for (const char32_t* i = codepoints.c_str();; ++i)
+	size_t        lineStart   = 0;
+	const char32_t* const cpData = codepoints.c_str();
+	size_t const  totalLen    = codepoints.size();
+	while (lineStart <= totalLen)
 	{
-		char32_t c = *i;
-		SGPFont font;
-		UINT8   foreground;
-		switch (c)
+		size_t lineEnd = lineStart;
+		while (lineEnd < totalLen && cpData[lineEnd] != U'\n')
 		{
-			case U'\0': return;
-
-			case U'\n':
-				x  = sx;
-				y += h;
-				continue;
-
-			case U'|':
-				c = *++i;
-				font       = bold_font;
-				foreground = 146;
-				break;
-
-			case U'^':
-				c = *++i;
-				font       = normal_font;
-				foreground = FONT_LTGREEN;
-				break;
-
-			case U'~':
-				c = *++i;
-				font       = normal_font;
-				foreground = FONT_LTRED;
-				break;
-
-			default:
-				font       = normal_font;
-				foreground = FONT_BEIGE;
-				break;
+			++lineEnd;
 		}
-		SetFontAttributes(font, foreground);
-		x += MPrintChar(x, y, c);
+		auto const visual = ApplyArabicBidiForLine(cpData + lineStart, lineEnd - lineStart);
+		for (size_t k = 0; k < visual.size(); ++k)
+		{
+			char32_t c = visual[k];
+			SGPFont font;
+			UINT8   foreground;
+			switch (c)
+			{
+				case U'|':
+					if (k + 1 < visual.size()) c = visual[++k];
+					font       = bold_font;
+					foreground = 146;
+					break;
+
+				case U'^':
+					if (k + 1 < visual.size()) c = visual[++k];
+					font       = normal_font;
+					foreground = FONT_LTGREEN;
+					break;
+
+				case U'~':
+					if (k + 1 < visual.size()) c = visual[++k];
+					font       = normal_font;
+					foreground = FONT_LTRED;
+					break;
+
+				default:
+					font       = normal_font;
+					foreground = FONT_BEIGE;
+					break;
+			}
+			SetFontAttributes(font, foreground);
+			x += MPrintChar(x, y, c);
+		}
+		if (lineEnd >= totalLen) break;
+		x  = sx;
+		y += h;
+		lineStart = lineEnd + 1;
 	}
 }
 

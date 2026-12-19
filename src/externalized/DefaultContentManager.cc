@@ -871,9 +871,34 @@ bool DefaultContentManager::loadArmyData()
 	return true;
 }
 
+static bool HasArabicFontAtlas(const DefaultContentManager* cm)
+{
+	if (!cm->doesGameResExists(FONTSDIR "/font12arial.sti")) return false;
+	try
+	{
+		std::unique_ptr<SGPFile> f{ cm->openGameResForReading(FONTSDIR "/font12arial.sti") };
+		BYTE header[32];
+		f->read(header, sizeof(header));
+		UINT16 const numSubImages = static_cast<UINT16>(header[28]) | (static_cast<UINT16>(header[29]) << 8);
+		return numSubImages >= 233;
+	}
+	catch (...)
+	{
+		return false;
+	}
+}
+
 void DefaultContentManager::loadStringRes(const ST::string& name, std::vector<ST::string> &strings) const
 {
-	ST::string const fullName = name + L10n::GetSuffix(m_gameVersion, true) + ".json";
+	ST::string fullName = name + L10n::GetSuffix(m_gameVersion, true) + ".json";
+	if (HasArabicFontAtlas(this))
+	{
+		ST::string const arName = name + "-ar.json";
+		if (doesGameResExists(arName))
+		{
+			fullName = arName;
+		}
+	}
 
 	auto json = readJsonDataFileWithSchema(fullName);
 	std::vector<ST::string> utf8_encoded;
@@ -966,8 +991,13 @@ bool DefaultContentManager::loadGameData(TranslatableString::Loader& stringLoade
 	loadAllScriptRecords();
 
 	auto langSuffix = L10n::GetSuffix(m_gameVersion, false);
-	std::unique_ptr<SGPFile> const translation { openGameResForReading(ST::format(
-		"strings/translation{}.json", langSuffix))};
+	ST::string transPath = ST::format("strings/translation{}.json", langSuffix);
+	if (HasArabicFontAtlas(this) && doesGameResExists("strings/translation-ar.json"))
+	{
+		SLOGI("Arabic font atlas detected in FONTS.SLF; loading Arabic UI translation");
+		transPath = "strings/translation-ar.json";
+	}
+	std::unique_ptr<SGPFile> const translation { openGameResForReading(transPath) };
 	g_langRes = std::make_unique<L10n::L10n_t>(translation.get());
 
 	if (this->getGamePolicy()->informative_tooltips)

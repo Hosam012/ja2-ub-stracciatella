@@ -215,7 +215,8 @@ static void MakeNewMercsAvailable(BOOLEAN fShouldNotifyPlayer);
 
 void GameInitMercs()
 {
-	LaptopSaveInfo.gubPlayersMercAccountStatus = MERC_NO_ACCOUNT;
+	LaptopSaveInfo.gubPlayersMercAccountStatus =
+		GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat") ? MERC_ACCOUNT_VALID : MERC_NO_ACCOUNT;
 	gubCurMercIndex = 0;
 
 	MakeNewMercsAvailable(FALSE);

@@ -466,7 +466,15 @@ void HandleHeliDrop( )
 			{
 				// Add merc to sector
 				SOLDIERTYPE& s = *gHeliSeats[cnt];
-				s.ubStrategicInsertionCode = INSERTION_CODE_NORTH;
+				if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+				{
+					s.ubStrategicInsertionCode = INSERTION_CODE_GRIDNO;
+					s.usStrategicInsertionData = gsGridNoSweetSpot;
+				}
+				else
+				{
+					s.ubStrategicInsertionCode = INSERTION_CODE_NORTH;
+				}
 				UpdateMercInSector(s, SGPSector(gamepolicy(start_sector)));
 
 				// Check for merc arrives quotes...
@@ -594,7 +602,15 @@ void HandleHeliDrop( )
 						EVENT_InitNewSoldierAnim(&s, HELIDROP, 0 , FALSE);
 
 						// Change insertion code
-						s.ubStrategicInsertionCode = INSERTION_CODE_NORTH;
+						if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+						{
+							s.ubStrategicInsertionCode = INSERTION_CODE_GRIDNO;
+							s.usStrategicInsertionData = gsGridNoSweetSpot;
+						}
+						else
+						{
+							s.ubStrategicInsertionCode = INSERTION_CODE_NORTH;
+						}
 
 						UpdateMercInSector(s, SGPSector(gamepolicy(start_sector)));
 

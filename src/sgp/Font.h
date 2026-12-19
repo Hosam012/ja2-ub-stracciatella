@@ -3,6 +3,7 @@
 
 #include "Types.h"
 #include <string_theory/string>
+#include <vector>
 
 
 #define DEFAULT_SHADOW		2
@@ -93,6 +94,10 @@ inline void MPrintBuffer(UINT16* pDestBuf, UINT32 uiDestPitchBYTES, INT32 x, INT
 void MPrint(INT32 x, INT32 y, const ST::utf32_buffer& codepoints);
 void MPrint(int x, int y, ST::string const& text, IAlignment const& alignment = DefaultAlignment);
 void MPrint(int x, int y, int64_t value, IAlignment const& alignment = DefaultAlignment);
+
+/* Reorder a single logical-order line containing Arabic presentation forms into
+ * visual RTL order while preserving embedded LTR runs (Latin/digits). */
+std::vector<char32_t> ApplyArabicBidiForLine(const char32_t* data, size_t n);
 
 /* Sets the destination buffer for printing to and the clipping rectangle. */
 void SetFontDestBuffer(SGPVSurface* dst, INT32 x1, INT32 y1, INT32 x2, INT32 y2);

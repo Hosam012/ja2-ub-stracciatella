@@ -1,3 +1,6 @@
+#include "ContentManager.h"
+#include "Directories.h"
+#include "GameInstance.h"
 #include "GameLoop.h"
 #include "Interface_Panels.h"
 #include "VSurface.h"
@@ -349,10 +352,13 @@ ScreenID MainGameScreenHandle(void)
 	if ( gfTacticalDoHeliRun )
 	{
 		gfGameScreenLocateToSoldier = FALSE;
-		InternalLocateGridNo( gMapInformation.sNorthGridNo, TRUE );
+		INT16 const heliGridNo = GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat")
+			? 15587
+			: gMapInformation.sNorthGridNo;
+		InternalLocateGridNo( heliGridNo, TRUE );
 
 		// Start heli Run...
-		StartHelicopterRun( gMapInformation.sNorthGridNo );
+		StartHelicopterRun( heliGridNo );
 
 		// Update clock by one so that our DidGameJustStatrt() returns now false for things like LAPTOP, etc...
 		SetGameTimeCompressionLevel( TIME_COMPRESS_X1 );

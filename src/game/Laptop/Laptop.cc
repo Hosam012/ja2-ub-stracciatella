@@ -516,6 +516,11 @@ static void EnterLaptop(void)
 
 	gfShowBookmarks = FALSE;
 	SetBookMark(AIM_BOOKMARK);
+	if (GCM->doesGameResExists(BINARYDATADIR "/ja25prof.dat"))
+	{
+		SetBookMark(MERC_BOOKMARK);
+		SetBookMark(IMP_BOOKMARK);
+	}
 
 	DrawDeskTopBackground();
 
