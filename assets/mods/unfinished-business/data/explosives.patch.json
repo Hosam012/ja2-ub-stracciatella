@@ -19,8 +19,8 @@
                 }
             },
             "lightEffect": {
-                "radius": 8,
-                "duration": 8
+                "radius": 6,
+                "duration": 6
             },
             "noise": 0,
             "volatility": 0,

@@ -493,6 +493,8 @@
             "calibre": "AMMO9",
             "ubReadyTime": 3,
             "ubShotsPer4Turns": 14,
+            "ubShotsPerBurst": 0,
+            "ubBurstPenalty": 0,
             "ubBulletSpeed": 25,
             "ubImpact": 25,
             "ubDeadliness": 20,
