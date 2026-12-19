@@ -28,9 +28,30 @@ configure_file(
         @ONLY
 )
 
-# execute getter
-execute_process(COMMAND ${CMAKE_COMMAND} . "-G${CMAKE_GENERATOR}" "-DCMAKE_SYSTEM_VERSION=${CMAKE_SYSTEM_VERSION}" WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/getter")
-execute_process(COMMAND ${CMAKE_COMMAND} --build "${CMAKE_CURRENT_BINARY_DIR}/getter")
+# execute getter with retry in case of transient network errors
+execute_process(
+    COMMAND ${CMAKE_COMMAND} . "-G${CMAKE_GENERATOR}" "-DCMAKE_SYSTEM_VERSION=${CMAKE_SYSTEM_VERSION}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/getter"
+    RESULT_VARIABLE LUA_CFG_RES
+)
+if (NOT LUA_CFG_RES EQUAL 0)
+    message(FATAL_ERROR "Failed to configure lua getter (exit ${LUA_CFG_RES})")
+endif()
+
+foreach(_attempt RANGE 1 3)
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} --build "${CMAKE_CURRENT_BINARY_DIR}/getter"
+        RESULT_VARIABLE LUA_GET_RES
+    )
+    if (LUA_GET_RES EQUAL 0 AND EXISTS "${SRC_DIR}/src/lua.h")
+        break()
+    endif()
+    message(WARNING "lua download/extract attempt ${_attempt} failed (exit ${LUA_GET_RES}), retrying...")
+endforeach()
+
+if (NOT EXISTS "${SRC_DIR}/src/lua.h")
+    message(FATAL_ERROR "lua sources missing (${SRC_DIR}/src/lua.h not found after retries)")
+endif()
 
 
 # include Lua source files in project
